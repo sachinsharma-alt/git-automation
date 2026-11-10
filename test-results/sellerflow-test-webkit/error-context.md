@@ -12,207 +12,15 @@
 # Error details
 
 ```
-Test timeout of 30000ms exceeded.
-```
-
-```
-Error: locator.click: Test timeout of 30000ms exceeded.
+Error: locator.check: Target page, context or browser has been closed
 Call log:
-  - waiting for locator('#mui-component-select-occupancyStatus')
-    - locator resolved to <div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" id="mui-component-select-occupancyStatus" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input mui-mp9f0v">…</div>
-  - attempting click action
-    - waiting for element to be visible, enabled and stable
+  - waiting for getByRole('checkbox', { name: '2 Wheeler Parking' })
 
-```
-
-# Page snapshot
-
-```yaml
-- generic [ref=e1]:
-  - banner [ref=e2]:
-    - button "Beowned home" [ref=e3] [cursor=pointer]:
-      - img "Beowned" [ref=e4]
-    - generic [ref=e5]:
-      - button "DashboardIcon Get In Touch" [ref=e6] [cursor=pointer]:
-        - img "DashboardIcon" [ref=e7]
-        - generic [ref=e8]: Get In Touch
-      - link "DashboardIcon Dashboard" [ref=e9] [cursor=pointer]:
-        - /url: /seller/dashboard
-        - img "DashboardIcon" [ref=e10]
-        - generic [ref=e11]: Dashboard
-      - link "Profile" [ref=e12] [cursor=pointer]:
-        - /url: /seller/profile
-  - main [ref=e17]:
-    - generic [ref=e19]:
-      - generic [ref=e20]:
-        - link "Back" [ref=e21]:
-          - /url: /seller/listings/create?step=category&property_id=d43bc378-7134-4fa6-b4cc-c2f95c938b68&property_subtype=apartment-flat&property_type=residential
-        - generic [ref=e25]:
-          - heading "Details of the property that you are selling" [level=1] [ref=e26]
-          - paragraph [ref=e27]: Let us know about the details and type of your property for further process.
-      - form "Property details" [ref=e29]:
-        - generic [ref=e30]:
-          - progressbar "Property listing progress" [ref=e31]
-          - generic [ref=e33]: 29%
-        - generic [ref=e34]:
-          - generic [ref=e36]:
-            - generic [ref=e37]: Property Name *
-            - generic [ref=e39]:
-              - textbox "Property Name" [ref=e40]:
-                - /placeholder: Enter property name
-                - text: 24th sep test
-              - group [aria-hidden]
-          - generic [ref=e42]:
-            - generic [ref=e43]: Unit / Flat Number *
-            - generic [ref=e45]:
-              - textbox "Unit / Flat Number" [ref=e46]:
-                - /placeholder: Type
-                - text: "302"
-              - group [aria-hidden]
-          - generic [ref=e48]:
-            - generic [ref=e49]: BHK *
-            - generic [ref=e51]:
-              - combobox [ref=e52] [cursor=pointer]: 2 BHK
-              - textbox [aria-hidden]: "2"
-              - group [aria-hidden]
-          - generic [ref=e54]:
-            - generic [ref=e55]: Floor Number *
-            - generic [ref=e57]:
-              - combobox [ref=e58] [cursor=pointer]: Ground Floor
-              - textbox [aria-hidden]: "0"
-              - group [aria-hidden]
-          - generic [ref=e60]:
-            - generic [ref=e61]: Total Floors *
-            - generic [ref=e63]:
-              - combobox [ref=e64] [cursor=pointer]: "1"
-              - textbox [aria-hidden]: "1"
-              - group [aria-hidden]
-          - generic [ref=e66]:
-            - generic [ref=e67]: Furnishing *
-            - generic [ref=e69]:
-              - combobox [ref=e70] [cursor=pointer]: Fully Furnished
-              - textbox [aria-hidden]: fully-furnished
-              - group [aria-hidden]
-          - generic [ref=e72]:
-            - generic [ref=e73]: Number Of Bathroom(s) *
-            - generic [ref=e75]:
-              - combobox [ref=e76] [cursor=pointer]: "1"
-              - textbox [aria-hidden]: "1"
-              - group [aria-hidden]
-          - generic [ref=e78]:
-            - generic [ref=e79]: Built-up Area (in sqft) *
-            - generic [ref=e81]:
-              - textbox "Built-up Area (in sqft)" [ref=e82]:
-                - /placeholder: Type
-                - text: "1210"
-              - group [aria-hidden]
-          - generic [ref=e84]:
-            - generic [ref=e85]: Carpet Area (in sqft) *
-            - generic [ref=e87]:
-              - textbox "Carpet Area (in sqft)" [ref=e88]:
-                - /placeholder: Type
-                - text: "968"
-              - group [aria-hidden]
-          - generic [ref=e90]:
-            - generic [ref=e91]: Property Condition *
-            - generic [ref=e93]:
-              - combobox [ref=e94] [cursor=pointer]: New
-              - textbox [aria-hidden]: new
-              - group [aria-hidden]
-          - generic [ref=e96]:
-            - generic [ref=e97]: Number of Balconies *
-            - generic [ref=e99]:
-              - combobox [ref=e100] [cursor=pointer]: "0"
-              - textbox [aria-hidden]: "0"
-              - group [aria-hidden]
-          - generic [ref=e102]:
-            - generic [ref=e103]: Lift/Elevator *
-            - generic [ref=e105]:
-              - combobox [ref=e106] [cursor=pointer]: Available
-              - textbox [aria-hidden]: available
-              - group [aria-hidden]
-          - generic [ref=e108]:
-            - generic [ref=e109]: Gas Pipeline *
-            - generic [ref=e111]:
-              - combobox [ref=e112] [cursor=pointer]: Available
-              - textbox [aria-hidden]: available
-              - group [aria-hidden]
-          - generic [ref=e114]:
-            - generic [ref=e115]: Built Year *
-            - generic [ref=e117]:
-              - combobox [ref=e118] [cursor=pointer]: "2026"
-              - textbox [aria-hidden]: "2026"
-              - group [aria-hidden]
-          - generic [ref=e120]:
-            - generic [ref=e121]: Water Supply *
-            - generic [ref=e123]:
-              - combobox [ref=e124] [cursor=pointer]: Available
-              - textbox [aria-hidden]: available
-              - group [aria-hidden]
-          - generic [ref=e126]:
-            - generic [ref=e127]: Parking Type *
-            - generic [ref=e129]:
-              - combobox [ref=e130] [cursor=pointer]: Covered Parking
-              - textbox [aria-hidden]: Covered
-              - group [aria-hidden]
-          - generic [ref=e132]:
-            - generic [ref=e133]: Number of Parking *
-            - generic [ref=e135]:
-              - combobox [ref=e136] [cursor=pointer]: "0"
-              - textbox [aria-hidden]: "0"
-              - group [aria-hidden]
-          - generic [ref=e138]:
-            - generic [ref=e139]: Facing *
-            - generic [ref=e141]:
-              - combobox [active] [ref=e142] [cursor=pointer]: East
-              - textbox [aria-hidden]: East
-              - group [aria-hidden]
-          - generic [ref=e144]:
-            - generic [ref=e145]: Occupancy Status *
-            - generic [ref=e147]:
-              - combobox [ref=e148] [cursor=pointer]:
-                - generic [ref=e149]: Select
-              - textbox [aria-hidden]
-              - group [aria-hidden]
-          - generic [ref=e151]:
-            - generic [ref=e152]: Available From *
-            - generic [ref=e154]:
-              - textbox "Available From" [ref=e155]
-              - group [aria-hidden]
-          - generic [ref=e156]:
-            - generic [ref=e157]:
-              - generic [ref=e158]: Description (Optional)
-              - generic [ref=e160]:
-                - textbox "Description (Optional)" [ref=e161]:
-                  - /placeholder: Type
-                - group [aria-hidden]
-            - generic [ref=e162]: 0/500
-        - button "Next" [ref=e164] [cursor=pointer]
-  - alert [ref=e168]
-  - listbox [ref=e171]:
-    - option [selected] [ref=e172] [cursor=pointer]: East
-    - option [ref=e173] [cursor=pointer]: West
-    - option [ref=e174] [cursor=pointer]: North
-    - option [ref=e175] [cursor=pointer]: South
-    - option [ref=e176] [cursor=pointer]: North East
-    - option [ref=e177] [cursor=pointer]: North West
-    - option [ref=e178] [cursor=pointer]: South East
-    - option [ref=e179] [cursor=pointer]: South West
 ```
 
 # Test source
 
 ```ts
-  6   |   await page.getByRole('combobox', { name: 'Property Address' }).click();
-  7   |   await page.getByRole('combobox', { name: 'Property Address' }).fill('ananta tower');
-  8   |   await page.getByRole('combobox', { name: 'Property Address' }).press('ArrowDown');
-  9   |   await page.getByRole('option', { name: 'Ananta Towers Phase 2 CIDCO' }).click();
-  10  |   await page.getByRole('button', { name: 'Search' }).click();
-  11  |   await page.getByText('User LoginHey! Login to your existing account.PasswordOTP LoginEmail Id or').click();
-  12  |   await page.getByRole('textbox', { name: 'Email Id or mobile number' }).click();
-  13  |   await page.getByRole('textbox', { name: 'Email Id or mobile number' }).fill('Sachin.sharma@beowned.com');
-  14  |   await page.getByRole('textbox', { name: 'Password Show password' }).click();
-  15  |   await page.getByRole('textbox', { name: 'Password Show password' }).fill('Sachin@2oo4');
   16  |   await page.getByRole('button', { name: 'Show password' }).click();
   17  |   await page.getByText('Login', { exact: true }).click();
   18  |   await page.getByRole('button', { name: 'Next' }).click();
@@ -220,7 +28,7 @@ Call log:
   20  |   await page.getByRole('button', { name: 'Next' }).click();
   21  |   await page.getByRole('button', { name: 'Select Apartment/Flat' }).click();
   22  |   await page.getByRole('textbox', { name: 'Property Name' }).click();
-  23  |   await page.getByRole('textbox', { name: 'Property Name' }).fill('24th sep test');
+  23  |   await page.getByRole('textbox', { name: 'Property Name' }).fill('3rd oct test');
   24  |   await page.getByRole('textbox', { name: 'Unit / Flat Number' }).click();
   25  |   await page.getByRole('textbox', { name: 'Unit / Flat Number' }).fill('302');
   26  |   // BHK dropdown
@@ -303,18 +111,18 @@ Call log:
   103 | 
   104 | 
   105 |   // 19. Occupancy Status
-> 106 |   await page.locator('#mui-component-select-occupancyStatus').click();
-      |                                                               ^ Error: locator.click: Test timeout of 30000ms exceeded.
+  106 |   await page.locator('#mui-component-select-occupancyStatus').click();
   107 |   await page.getByRole('option').first().click();
   108 | 
   109 |   // 20. Available From
-  110 |   await page.locator('input[name="availableFrom"]').fill('2026-10-01');
+  110 |   await page.locator('input[name="availableFrom"]').fill('24-10-2026');
   111 | 
   112 |   // 21. Description
   113 |   await page.locator('input[name="description"]').fill('Well-maintained property in Ananta Tower.');
   114 | 
   115 |   await page.getByRole('button', { name: 'Next' }).click();
-  116 |   await page.getByRole('checkbox', { name: '2 Wheeler Parking' }).check();
+> 116 |   await page.getByRole('checkbox', { name: '2 Wheeler Parking' }).check();
+      |                                                                   ^ Error: locator.check: Target page, context or browser has been closed
   117 |   await page.getByRole('button', { name: 'Next' }).click();
   118 | 
   119 |   // 1. Are You The Owner?
@@ -387,7 +195,7 @@ Call log:
   186 |   await page.getByRole('button', { name: 'Balcony' }).click();
   187 |   await page.getByText('+ Add another item').nth(4).click();
   188 |   await page.getByPlaceholder('Type').nth(4).click();
-  189 |   await page.getByPlaceholder('Type').nth(4).fill('PLANTS'); // your value here   WORKING TILL HERE 
+  189 |   await page.getByPlaceholder('Type').nth(4).fill('PLANTS'); // your value here 
   190 | 
   191 |   await page.getByRole('button', { name: 'Other' }).click();
   192 |   await page.getByText('+ Add another item').nth(5).click();

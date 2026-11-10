@@ -4,7 +4,7 @@ test('test', async ({ page }) => {
   await page.goto('https://uat.beowned.com/');
   await page.getByRole('button', { name: 'Sell' }).click();
   await page.getByRole('combobox', { name: 'Property Address' }).click();
-  await page.getByRole('combobox', { name: 'Property Address' }).fill('ananta tower');
+  await page.getByRole('combobox', { name: 'Property Address' }).fill('Ananta Towers Phase 2 CIDCO');
   await page.getByRole('combobox', { name: 'Property Address' }).press('ArrowDown');
   await page.getByRole('option', { name: 'Ananta Towers Phase 2 CIDCO' }).click();
   await page.getByRole('button', { name: 'Search' }).click();
@@ -20,7 +20,7 @@ test('test', async ({ page }) => {
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Select Apartment/Flat' }).click();
   await page.getByRole('textbox', { name: 'Property Name' }).click();
-  await page.getByRole('textbox', { name: 'Property Name' }).fill('24th sep test');
+  await page.getByRole('textbox', { name: 'Property Name' }).fill('3rd oct test');
   await page.getByRole('textbox', { name: 'Unit / Flat Number' }).click();
   await page.getByRole('textbox', { name: 'Unit / Flat Number' }).fill('302');
   // BHK dropdown
@@ -107,7 +107,7 @@ test('test', async ({ page }) => {
   await page.getByRole('option').first().click();
 
   // 20. Available From
-  await page.locator('input[name="availableFrom"]').fill('2026-10-01');
+  await page.locator('input[name="availableFrom"]').fill('24-10-2026');
 
   // 21. Description
   await page.locator('input[name="description"]').fill('Well-maintained property in Ananta Tower.');

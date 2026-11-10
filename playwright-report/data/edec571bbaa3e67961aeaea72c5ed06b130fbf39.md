@@ -12,16 +12,13 @@
 # Error details
 
 ```
-Test timeout of 30000ms exceeded.
-```
-
-```
-Error: locator.click: Test timeout of 30000ms exceeded.
+Error: locator.fill: Error: Malformed value
 Call log:
-  - waiting for locator('#mui-component-select-occupancyStatus')
-    - locator resolved to <div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" id="mui-component-select-occupancyStatus" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input mui-mp9f0v">…</div>
-  - attempting click action
-    - waiting for element to be visible, enabled and stable
+  - waiting for locator('input[name="availableFrom"]')
+    - locator resolved to <input value="" id="_r_1c_" type="date" min="2026-10-24" aria-invalid="false" name="availableFrom" class="MuiInputBase-input MuiOutlinedInput-input mui-1pk1fka"/>
+    - fill("24-10-2026")
+  - attempting fill action
+    - waiting for element to be visible, enabled and editable
 
 ```
 
@@ -30,8 +27,8 @@ Call log:
 ```yaml
 - generic [ref=e1]:
   - banner [ref=e2]:
-    - button "Beowned home" [ref=e3] [cursor=pointer]:
-      - img "Beowned" [ref=e4]
+    - button "beowned home" [ref=e3] [cursor=pointer]:
+      - img "beowned" [ref=e4]
     - generic [ref=e5]:
       - button "DashboardIcon Get In Touch" [ref=e6] [cursor=pointer]:
         - img "DashboardIcon" [ref=e7]
@@ -45,8 +42,8 @@ Call log:
   - main [ref=e17]:
     - generic [ref=e19]:
       - generic [ref=e20]:
-        - link "Back" [ref=e21]:
-          - /url: /seller/listings/create?step=category&property_id=d43bc378-7134-4fa6-b4cc-c2f95c938b68&property_subtype=apartment-flat&property_type=residential
+        - link "Back" [ref=e21] [cursor=pointer]:
+          - /url: /seller/listings/create?step=category&property_id=ad19c8b5-97ae-4a8b-bbfd-4f8feeab9c32&property_subtype=apartment-flat&property_type=residential
         - generic [ref=e25]:
           - heading "Details of the property that you are selling" [level=1] [ref=e26]
           - paragraph [ref=e27]: Let us know about the details and type of your property for further process.
@@ -60,7 +57,7 @@ Call log:
             - generic [ref=e39]:
               - textbox "Property Name" [ref=e40]:
                 - /placeholder: Enter property name
-                - text: 24th sep test
+                - text: 3rd oct test
               - group [aria-hidden]
           - generic [ref=e42]:
             - generic [ref=e43]: Unit / Flat Number *
@@ -164,49 +161,39 @@ Call log:
           - generic [ref=e138]:
             - generic [ref=e139]: Facing *
             - generic [ref=e141]:
-              - combobox [active] [ref=e142] [cursor=pointer]: East
+              - combobox [ref=e142] [cursor=pointer]: East
               - textbox [aria-hidden]: East
               - group [aria-hidden]
           - generic [ref=e144]:
             - generic [ref=e145]: Occupancy Status *
             - generic [ref=e147]:
-              - combobox [ref=e148] [cursor=pointer]:
-                - generic [ref=e149]: Select
-              - textbox [aria-hidden]
+              - combobox [ref=e148] [cursor=pointer]: Vacant
+              - textbox [aria-hidden]: Vacant
               - group [aria-hidden]
-          - generic [ref=e151]:
-            - generic [ref=e152]: Available From *
-            - generic [ref=e154]:
-              - textbox "Available From" [ref=e155]
+          - generic [ref=e150]:
+            - generic [ref=e151]: Available From *
+            - generic [ref=e153]:
+              - textbox "Available From" [active] [ref=e154]
               - group [aria-hidden]
-          - generic [ref=e156]:
-            - generic [ref=e157]:
-              - generic [ref=e158]: Description (Optional)
-              - generic [ref=e160]:
-                - textbox "Description (Optional)" [ref=e161]:
+          - generic [ref=e155]:
+            - generic [ref=e156]:
+              - generic [ref=e157]: Description (Optional)
+              - generic [ref=e159]:
+                - textbox "Description (Optional)" [ref=e160]:
                   - /placeholder: Type
                 - group [aria-hidden]
-            - generic [ref=e162]: 0/500
-        - button "Next" [ref=e164] [cursor=pointer]
-  - alert [ref=e168]
+            - generic [ref=e161]: 0/500
+        - button "Next" [ref=e163] [cursor=pointer]
+  - alert [ref=e167]
   - listbox [ref=e171]:
-    - option [selected] [ref=e172] [cursor=pointer]: East
-    - option [ref=e173] [cursor=pointer]: West
-    - option [ref=e174] [cursor=pointer]: North
-    - option [ref=e175] [cursor=pointer]: South
-    - option [ref=e176] [cursor=pointer]: North East
-    - option [ref=e177] [cursor=pointer]: North West
-    - option [ref=e178] [cursor=pointer]: South East
-    - option [ref=e179] [cursor=pointer]: South West
+    - option [selected] [ref=e172] [cursor=pointer]: Vacant
+    - option [ref=e173] [cursor=pointer]: Self Occupied
+    - option [ref=e174] [cursor=pointer]: Tenant Occupied
 ```
 
 # Test source
 
 ```ts
-  6   |   await page.getByRole('combobox', { name: 'Property Address' }).click();
-  7   |   await page.getByRole('combobox', { name: 'Property Address' }).fill('ananta tower');
-  8   |   await page.getByRole('combobox', { name: 'Property Address' }).press('ArrowDown');
-  9   |   await page.getByRole('option', { name: 'Ananta Towers Phase 2 CIDCO' }).click();
   10  |   await page.getByRole('button', { name: 'Search' }).click();
   11  |   await page.getByText('User LoginHey! Login to your existing account.PasswordOTP LoginEmail Id or').click();
   12  |   await page.getByRole('textbox', { name: 'Email Id or mobile number' }).click();
@@ -220,7 +207,7 @@ Call log:
   20  |   await page.getByRole('button', { name: 'Next' }).click();
   21  |   await page.getByRole('button', { name: 'Select Apartment/Flat' }).click();
   22  |   await page.getByRole('textbox', { name: 'Property Name' }).click();
-  23  |   await page.getByRole('textbox', { name: 'Property Name' }).fill('24th sep test');
+  23  |   await page.getByRole('textbox', { name: 'Property Name' }).fill('3rd oct test');
   24  |   await page.getByRole('textbox', { name: 'Unit / Flat Number' }).click();
   25  |   await page.getByRole('textbox', { name: 'Unit / Flat Number' }).fill('302');
   26  |   // BHK dropdown
@@ -303,12 +290,12 @@ Call log:
   103 | 
   104 | 
   105 |   // 19. Occupancy Status
-> 106 |   await page.locator('#mui-component-select-occupancyStatus').click();
-      |                                                               ^ Error: locator.click: Test timeout of 30000ms exceeded.
+  106 |   await page.locator('#mui-component-select-occupancyStatus').click();
   107 |   await page.getByRole('option').first().click();
   108 | 
   109 |   // 20. Available From
-  110 |   await page.locator('input[name="availableFrom"]').fill('2026-10-01');
+> 110 |   await page.locator('input[name="availableFrom"]').fill('24-10-2026');
+      |                                                     ^ Error: locator.fill: Error: Malformed value
   111 | 
   112 |   // 21. Description
   113 |   await page.locator('input[name="description"]').fill('Well-maintained property in Ananta Tower.');
@@ -387,7 +374,7 @@ Call log:
   186 |   await page.getByRole('button', { name: 'Balcony' }).click();
   187 |   await page.getByText('+ Add another item').nth(4).click();
   188 |   await page.getByPlaceholder('Type').nth(4).click();
-  189 |   await page.getByPlaceholder('Type').nth(4).fill('PLANTS'); // your value here   WORKING TILL HERE 
+  189 |   await page.getByPlaceholder('Type').nth(4).fill('PLANTS'); // your value here 
   190 | 
   191 |   await page.getByRole('button', { name: 'Other' }).click();
   192 |   await page.getByText('+ Add another item').nth(5).click();
