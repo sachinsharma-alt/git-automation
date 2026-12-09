@@ -1,0 +1,206 @@
+$kind: http-request
+description: "Creates a new blog. Supports two types: NEWS (requires categoryId) and MARKET_INTELLIGENCE (requires city). Optionally creates associated FAQs in the same transaction. Requires ADMIN role."
+url: "{{baseUrl}}/api/v1/cms/blogs"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "type": "NEWS",
+      "title": "Market Trends Q3 2026",
+      "slug": "market-trends-q3-2026",
+      "imageUrl": "https://example.com/images/blog1.jpg",
+      "imageAltText": "Market trends infographic",
+      "categoryId": "550e8400-e29b-41d4-a716-446655440000",
+      "city": "string",
+      "content": "<p>Market trends show...</p>",
+      "ctaType": "START_SELLING",
+      "ctaUrl": "http://SQRXzoDevyKY.azddKDPdw+J1scLajDZ0b8M9ys,+zyTqIjsbHq82E,quhKBg1Q8KD-Ua,yXJetLAW1DYFnnEMlTBNgB9LC,E0W0Sm,i",
+      "faqs": [
+        {
+          "question": "What are market trends?",
+          "answer": "Market trends are..."
+        },
+        {
+          "question": "What are market trends?",
+          "answer": "Market trends are..."
+        }
+      ]
+    }
+  $type: |-
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "NEWS"
+              ],
+              "description": "Blog type"
+            },
+            "title": {
+              "type": "string",
+              "example": "Market Trends Q3 2026",
+              "description": "Blog title"
+            },
+            "slug": {
+              "type": "string",
+              "example": "market-trends-q3-2026",
+              "description": "URL-friendly slug"
+            },
+            "imageUrl": {
+              "type": "string",
+              "example": "https://example.com/images/blog1.jpg",
+              "description": "Blog featured image URL",
+              "format": "uri"
+            },
+            "imageAltText": {
+              "type": "string",
+              "example": "Market trends infographic",
+              "description": "Image alt text"
+            },
+            "categoryId": {
+              "type": "string",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "description": "Category UUID (required for NEWS)",
+              "format": "uuid"
+            },
+            "city": {
+              "type": "string",
+              "description": "City (not used for NEWS)"
+            },
+            "content": {
+              "type": "string",
+              "example": "<p>Market trends show...</p>",
+              "description": "Blog content/body"
+            },
+            "ctaType": {
+              "type": "string",
+              "enum": [
+                "START_BUYING",
+                "START_SELLING",
+                "START_BUYING_SELLING"
+              ],
+              "description": "CTA type"
+            },
+            "ctaUrl": {
+              "type": "string",
+              "description": "CTA URL",
+              "format": "uri"
+            },
+            "faqs": {
+              "type": "array",
+              "description": "FAQ items (optional)",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "example": "What are market trends?"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "example": "Market trends are..."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "MARKET_INTELLIGENCE"
+              ],
+              "description": "Blog type"
+            },
+            "title": {
+              "type": "string",
+              "example": "Mumbai Property Report",
+              "description": "Blog title"
+            },
+            "slug": {
+              "type": "string",
+              "example": "mumbai-property-report",
+              "description": "URL-friendly slug"
+            },
+            "imageUrl": {
+              "type": "string",
+              "example": "https://example.com/images/blog2.jpg",
+              "description": "Blog featured image URL",
+              "format": "uri"
+            },
+            "imageAltText": {
+              "type": "string",
+              "example": "Mumbai skyline",
+              "description": "Image alt text"
+            },
+            "categoryId": {
+              "type": "string",
+              "description": "Category UUID (optional for MARKET_INTELLIGENCE)",
+              "format": "uuid"
+            },
+            "city": {
+              "type": "string",
+              "enum": [
+                "Mumbai",
+                "Navi Mumbai",
+                "Pune"
+              ],
+              "example": "Mumbai",
+              "description": "City (required for MARKET_INTELLIGENCE)"
+            },
+            "content": {
+              "type": "string",
+              "example": "<p>Mumbai real estate...</p>",
+              "description": "Blog content/body"
+            },
+            "ctaType": {
+              "type": "string",
+              "enum": [
+                "START_BUYING",
+                "START_SELLING",
+                "START_BUYING_SELLING"
+              ],
+              "description": "CTA type"
+            },
+            "ctaUrl": {
+              "type": "string",
+              "description": "CTA URL",
+              "format": "uri"
+            },
+            "faqs": {
+              "type": "array",
+              "description": "FAQ items (optional)",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "example": "Is Mumbai a good investment?"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "example": "Mumbai has strong growth potential..."
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Create a blog.resources/examples
+order: 2000

@@ -1,0 +1,32 @@
+$kind: http-example
+name: "Invalid id or payload: pincode format, missing Area Name, unsupported State, or District not in the State."
+request:
+  url: "{{baseUrl}}/api/v1/pincodes/:id"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: id
+      value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+      disabled: false
+      description: Pincode id.
+  body:
+    type: json
+    content: |-
+      {
+        "pincode": "422001",
+        "areaName": "Nashik City",
+        "state": "Maharashtra",
+        "district": "Nashik"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

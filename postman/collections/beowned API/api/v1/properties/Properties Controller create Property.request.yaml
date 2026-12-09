@@ -1,0 +1,308 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/properties"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "propertyTypeId": "8d9beaa7-1cd4-527e-0ada-ff704889802e",
+      "name": "Modern 2 BHK Apartment",
+      "price": 12500000,
+      "sellerUserId": "dc69d50b-0f6c-7b89-b598-a618602fd3c6",
+      "description": "string",
+      "physicalVerificationStatus": "VERIFIED",
+      "bookingAmount": 8435.724998444779,
+      "maintenance": 7095.263016688844,
+      "taxAmount": 1845.342319194283,
+      "registrationCharge": 7005.780572589726,
+      "stampDuty": 1862.324580773962,
+      "platformFee": 6974.265286726083,
+      "isNegotiable": true,
+      "additionalCharges": true,
+      "unitNo": "string",
+      "carpetArea": 7021.901348421941,
+      "builtupArea": 4757.179624574745,
+      "propertyCondition": "string",
+      "gasPipeline": true,
+      "bedrooms": 4391.869680315836,
+      "bathrooms": 9790.441693388997,
+      "balconies": 8483.154424298109,
+      "reraId": "P51800012345",
+      "floorNumber": 3598.4757062544527,
+      "totalFloors": 3589.9007120253355,
+      "elevator": false,
+      "waterSupply": true,
+      "builtYear": "2004-04-16T10:52:00.498Z",
+      "availableFrom": "2001-03-14T02:07:04.538Z",
+      "furnishingType": "string",
+      "facing": "string",
+      "parking": 5715.174349031669,
+      "noOfWorkstation": 3085.205739681096,
+      "powerBackup": false,
+      "parkingType": "Covered",
+      "possessionStatus": "string",
+      "possessionDate": "2010-12-07",
+      "constructionYear": 861.7692972055613,
+      "addressLine1": "string",
+      "addressLine2": "string",
+      "city": "string",
+      "state": "string",
+      "pincode": "string",
+      "latitude": 8112.650404718753,
+      "longitude": 6003.019399052056,
+      "isActive": true,
+      "images": [
+        {
+          "imageUrl": "/uploads/properties/id/cover.png",
+          "imageType": "cover"
+        },
+        {
+          "imageUrl": "/uploads/properties/id/cover.png",
+          "imageType": "cover"
+        }
+      ],
+      "amenityIds": [
+        "4e24373c-8060-5ec5-dd7b-0d910159d205",
+        "aeee61aa-e89f-46a3-42a1-13a3795ce895"
+      ],
+      "documents": [
+        {
+          "documentTypeId": "39a8dd0b-2b7f-3d0a-f200-f543b746841f",
+          "documentUrl": "string",
+          "verificationStatus": "string",
+          "remarks": "string"
+        },
+        {
+          "documentTypeId": "a4c5747c-7f73-b09e-5f41-1b91f6acf325",
+          "documentUrl": "string",
+          "verificationStatus": "string",
+          "remarks": "string"
+        }
+      ],
+      "status": "Available"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "propertyTypeId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sellerUserId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "example": "Modern 2 BHK Apartment"
+        },
+        "description": {
+          "type": "string"
+        },
+        "physicalVerificationStatus": {
+          "type": "string",
+          "example": "VERIFIED"
+        },
+        "price": {
+          "type": "number",
+          "example": 12500000
+        },
+        "bookingAmount": {
+          "type": "number"
+        },
+        "maintenance": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "registrationCharge": {
+          "type": "number"
+        },
+        "stampDuty": {
+          "type": "number"
+        },
+        "platformFee": {
+          "type": "number"
+        },
+        "isNegotiable": {
+          "type": "boolean"
+        },
+        "additionalCharges": {
+          "type": "boolean"
+        },
+        "unitNo": {
+          "type": "string"
+        },
+        "carpetArea": {
+          "type": "number"
+        },
+        "builtupArea": {
+          "type": "number"
+        },
+        "propertyCondition": {
+          "type": "string"
+        },
+        "gasPipeline": {
+          "type": "boolean"
+        },
+        "bedrooms": {
+          "type": "number"
+        },
+        "bathrooms": {
+          "type": "number"
+        },
+        "balconies": {
+          "type": "number"
+        },
+        "reraId": {
+          "type": "string",
+          "example": "P51800012345"
+        },
+        "floorNumber": {
+          "type": "number"
+        },
+        "totalFloors": {
+          "type": "number"
+        },
+        "elevator": {
+          "type": "boolean"
+        },
+        "waterSupply": {
+          "type": "boolean"
+        },
+        "builtYear": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "availableFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "furnishingType": {
+          "type": "string"
+        },
+        "facing": {
+          "type": "string"
+        },
+        "parking": {
+          "type": "number"
+        },
+        "noOfWorkstation": {
+          "type": "number"
+        },
+        "powerBackup": {
+          "type": "boolean"
+        },
+        "parkingType": {
+          "type": "string",
+          "example": "Covered"
+        },
+        "possessionStatus": {
+          "type": "string"
+        },
+        "possessionDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "constructionYear": {
+          "type": "number"
+        },
+        "addressLine1": {
+          "type": "string"
+        },
+        "addressLine2": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "pincode": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "imageUrl": {
+                "type": "string",
+                "example": "/uploads/properties/id/cover.png"
+              },
+              "imageType": {
+                "type": "string",
+                "example": "cover"
+              }
+            },
+            "required": [
+              "imageUrl",
+              "imageType"
+            ]
+          }
+        },
+        "amenityIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "documentTypeId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "documentUrl": {
+                "type": "string"
+              },
+              "verificationStatus": {
+                "type": "string"
+              },
+              "remarks": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "documentTypeId",
+              "documentUrl"
+            ]
+          }
+        },
+        "status": {
+          "type": "string",
+          "example": "Available"
+        }
+      },
+      "required": [
+        "propertyTypeId",
+        "name",
+        "price"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Properties Controller create Property.resources/examples
+order: 6000

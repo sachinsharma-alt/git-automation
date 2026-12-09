@@ -1,0 +1,59 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/auth/register/otp/request"
+method: POST
+headers:
+  - key: user-agent
+    value: string
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "mobile": "0000068765",
+      "roleName": "BUYER"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string",
+          "example": "+919876543210"
+        },
+        "roleName": {
+          "type": "string",
+          "enum": [
+            "BUYER",
+            "SELLER"
+          ],
+          "example": "BUYER"
+        },
+        "googleRegistrationToken": {
+          "type": "string",
+          "description": "Short-lived registration handoff returned after Google verifies an unregistered account."
+        }
+      },
+      "required": [
+        "mobile",
+        "roleName"
+      ]
+    }
+settings: {}
+examples: ./.resources/Auth Controller request Register Otp.resources/examples
+order: 1000

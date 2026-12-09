@@ -1,0 +1,24 @@
+$kind: http-example
+name: Draft properties and pagination metadata.
+request:
+  url: "{{baseUrl}}/api/v1/admin/properties/drafts?search=string&limit=4713.850943849639&pageSize=4713.850943849639&page=4713.850943849639"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    search: string
+    limit: "4713.850943849639"
+    pageSize: "4713.850943849639"
+    page: "4713.850943849639"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,16 @@
+$kind: http-request
+description: Requires a valid admin access token. Clear client session state after logout; a network failure does not confirm server-side revocation.
+url: "{{baseUrl}}/api/v1/admin/auth/logout"
+method: DELETE
+headers:
+  Accept: application/json
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Revoke the current admin session.resources/examples
+order: 1000

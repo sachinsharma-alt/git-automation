@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/test/get-test"
+method: GET
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Test Controller test Code.resources/examples
+order: 1000

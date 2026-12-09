@@ -1,0 +1,31 @@
+$kind: http-example
+name: Uploads an image for a property.
+request:
+  url: "{{baseUrl}}/api/v1/properties/:property_id/images"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: multipart/form-data
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    property_id: string
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: image
+        src: ""
+        description: ""
+      - type: text
+        key: imageType
+        value: cover
+        description: ""
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: text
+    content: ""
+order: 1000

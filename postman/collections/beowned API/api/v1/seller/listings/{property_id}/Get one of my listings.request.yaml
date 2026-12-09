@@ -1,0 +1,32 @@
+$kind: http-request
+description: Returns full details for a property owned by the authenticated seller.
+url: "{{baseUrl}}/api/v1/seller/listings/:property_id"
+method: GET
+pathVariables:
+  - key: property_id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: The seller-owned property ID.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get one of my listings.resources/examples
+order: 1000

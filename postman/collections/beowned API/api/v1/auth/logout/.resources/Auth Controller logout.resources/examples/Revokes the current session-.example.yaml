@@ -1,0 +1,23 @@
+$kind: http-example
+name: Revokes the current session.
+request:
+  url: "{{baseUrl}}/api/v1/auth/logout"
+  method: DELETE
+  headers:
+    - key: user-agent
+      value: string
+      disabled: false
+      description: ""
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

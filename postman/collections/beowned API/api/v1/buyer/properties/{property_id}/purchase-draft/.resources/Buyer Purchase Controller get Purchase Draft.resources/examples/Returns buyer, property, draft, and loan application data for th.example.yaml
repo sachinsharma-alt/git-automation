@@ -1,0 +1,21 @@
+$kind: http-example
+name: Returns buyer, property, draft, and loan application data for the purchase journey.
+request:
+  url: "{{baseUrl}}/api/v1/buyer/properties/:property_id/purchase-draft"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    property_id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

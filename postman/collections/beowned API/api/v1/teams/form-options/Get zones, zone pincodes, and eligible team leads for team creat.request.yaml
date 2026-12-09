@@ -1,0 +1,15 @@
+$kind: http-request
+name: Get zones, zone pincodes, and eligible team leads for team creation
+description: ""
+url: "{{baseUrl}}/api/v1/teams/form-options"
+method: GET
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get zones, zone pincodes, and eligible team leads for team creat.resources/examples
+order: 1000

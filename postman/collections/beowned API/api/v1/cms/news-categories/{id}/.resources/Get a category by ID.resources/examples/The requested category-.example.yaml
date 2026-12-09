@@ -1,0 +1,24 @@
+$kind: http-example
+name: The requested category.
+request:
+  url: "{{baseUrl}}/api/v1/cms/news-categories/:id"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: id
+      value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+      disabled: false
+      description: Category UUID
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

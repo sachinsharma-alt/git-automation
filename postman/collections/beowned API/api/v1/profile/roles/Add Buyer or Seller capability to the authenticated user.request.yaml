@@ -1,0 +1,35 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/profile/roles"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "roleName": "BUYER"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "roleName": {
+          "type": "string",
+          "enum": [
+            "BUYER",
+            "SELLER"
+          ]
+        }
+      },
+      "required": [
+        "roleName"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Add Buyer or Seller capability to the authenticated user.resources/examples
+order: 1000

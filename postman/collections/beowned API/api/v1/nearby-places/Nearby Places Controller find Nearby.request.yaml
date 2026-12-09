@@ -1,0 +1,68 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/nearby-places?lat=19.1435&lng=73.0013&category=hospital"
+method: GET
+queryParams:
+  - key: lat
+    value: "19.1435"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": 19.1435
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: lng
+    value: "73.0013"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": 73.0013
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: category
+    value: hospital
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "school",
+              "restaurant",
+              "hospital",
+              "public",
+              "fitness"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Nearby Places Controller find Nearby.resources/examples
+order: 1000

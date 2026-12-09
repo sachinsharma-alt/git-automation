@@ -1,0 +1,48 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/zones"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "zone_name": "Navi Mumbai Zone",
+      "pincode_ids": [
+        "227e2b26-4d04-de56-97fc-2f3ab4b31cb2"
+      ],
+      "zonal_head_id": "af9e0240-8444-25c3-f4f7-e4eb222f12a7"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "zone_name": {
+          "type": "string",
+          "example": "Navi Mumbai Zone"
+        },
+        "zonal_head_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "pincode_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "required": [
+        "zone_name",
+        "pincode_ids"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Create a zone and assign its pincodes.resources/examples
+order: 5000

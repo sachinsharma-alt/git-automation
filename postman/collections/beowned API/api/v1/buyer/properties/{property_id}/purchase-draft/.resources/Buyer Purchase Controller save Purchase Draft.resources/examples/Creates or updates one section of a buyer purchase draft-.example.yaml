@@ -1,0 +1,29 @@
+$kind: http-example
+name: Creates or updates one section of a buyer purchase draft.
+request:
+  url: "{{baseUrl}}/api/v1/buyer/properties/:property_id/purchase-draft"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    property_id: string
+  body:
+    type: json
+    content: |-
+      {
+        "section": "financing",
+        "data": {
+          "financingOption": "pre-approved"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,10 @@
+$kind: http-request
+description: Returns a list of distinct cities that have at least one published market intelligence blog post.
+url: "{{baseUrl}}/api/v1/blogs/cities"
+method: GET
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Get distinct cities having published market intelligence blogs.resources/examples
+order: 1000

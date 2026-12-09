@@ -1,0 +1,21 @@
+$kind: http-example
+name: Role and permissions updated successfully.
+request:
+  url: "{{baseUrl}}/api/v1/roles/:role_id"
+  method: PATCH
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    role_id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

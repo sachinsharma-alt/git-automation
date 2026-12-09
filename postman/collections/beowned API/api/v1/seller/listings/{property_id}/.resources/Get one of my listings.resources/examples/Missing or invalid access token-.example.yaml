@@ -1,0 +1,24 @@
+$kind: http-example
+name: Missing or invalid access token.
+request:
+  url: "{{baseUrl}}/api/v1/seller/listings/:property_id"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: property_id
+      value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+      disabled: false
+      description: The seller-owned property ID.
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: text
+    content: ""
+order: 2000

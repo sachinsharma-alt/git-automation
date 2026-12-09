@@ -1,0 +1,45 @@
+$kind: http-example
+name: Exchange the OTP for a short-lived reset authorization.
+request:
+  url: "{{baseUrl}}/api/v1/admin/auth/verify-otp"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "admin@beowned.com",
+        "otp": "1234"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "resetToken": "string",
+        "expiresIn": "10m"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "resetToken": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "string",
+            "example": "10m"
+          }
+        },
+        "required": [
+          "resetToken",
+          "expiresIn"
+        ]
+      }
+order: 1000

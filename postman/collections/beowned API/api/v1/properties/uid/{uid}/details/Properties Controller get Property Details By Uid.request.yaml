@@ -1,0 +1,27 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/properties/uid/:uid/details"
+method: GET
+pathVariables:
+  - key: uid
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Properties Controller get Property Details By Uid.resources/examples
+order: 1000

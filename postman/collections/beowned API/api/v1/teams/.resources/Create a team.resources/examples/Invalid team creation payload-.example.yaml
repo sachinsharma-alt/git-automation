@@ -1,0 +1,29 @@
+$kind: http-example
+name: Invalid team creation payload.
+request:
+  url: "{{baseUrl}}/api/v1/teams"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "team_name": "Marketing Team",
+        "zone_id": "6a41ec66-18b1-44fe-b0d9-5e30d46bcfcb",
+        "pincode_ids": [
+          "23ee770b-daf4-fca0-f6c0-4e6d05e1eb39"
+        ],
+        "lead_admin_user_id": "2883f1fd-9e48-a99f-676b-b889d8bac2bd"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

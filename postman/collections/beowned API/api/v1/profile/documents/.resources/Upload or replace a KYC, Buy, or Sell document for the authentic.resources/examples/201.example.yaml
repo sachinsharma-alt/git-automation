@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/profile/documents"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: multipart/form-data
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: scope
+        value: SELL
+        description: ""
+      - type: text
+        key: documentCode
+        value: AADHAAR_CARD
+        description: ""
+      - type: text
+        key: documentName
+        value: Aadhaar Card
+        description: ""
+      - type: file
+        key: documentFile
+        src: ""
+        description: ""
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: text
+    content: ""
+order: 1000

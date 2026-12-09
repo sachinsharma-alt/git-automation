@@ -1,0 +1,21 @@
+$kind: http-example
+name: state is missing or not supported.
+request:
+  url: "{{baseUrl}}/api/v1/pincodes/location-options/districts?state=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    state: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

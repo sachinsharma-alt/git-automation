@@ -1,0 +1,35 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/admin/properties/drafts?search=string&limit=4713.850943849639&pageSize=4713.850943849639&page=4713.850943849639"
+method: GET
+queryParams:
+  - key: search
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: limit
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: pageSize
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: page
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get paginated draft properties for the admin table.resources/examples
+order: 1000

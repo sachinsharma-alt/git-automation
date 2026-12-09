@@ -1,0 +1,64 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/zones/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: string
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "zone_name": "string",
+      "pincode_ids": [
+        "0b03edca-5536-7d32-12db-80273d875dbe"
+      ],
+      "zonal_head_id": "a1069df3-3f20-ca7e-d9cf-78e9718e762b"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "zone_name": {
+          "type": "string"
+        },
+        "zonal_head_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "pincode_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "required": [
+        "zone_name",
+        "pincode_ids"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update a zone and its pincode assignments.resources/examples
+order: 2000

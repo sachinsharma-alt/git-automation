@@ -1,0 +1,93 @@
+$kind: http-example
+name: Returns active-listing metadata for the homepage BUY search dropdowns.
+request:
+  url: "{{baseUrl}}/api/v1/properties/meta"
+  method: GET
+  headers:
+    Accept: application/json
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "locations": [
+          "Navi Mumbai, Maharashtra",
+          "Thane, Maharashtra"
+        ],
+        "property_types": [
+          {
+            "type": "Residential",
+            "sub_type": "2 BHK"
+          },
+          {
+            "type": "Residential",
+            "sub_type": "2 BHK"
+          }
+        ],
+        "price_range": {
+          "min": 5000000,
+          "max": 25000000
+        }
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "locations": {
+            "type": "array",
+            "example": [
+              "Navi Mumbai, Maharashtra",
+              "Thane, Maharashtra"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "property_types": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "Residential"
+                },
+                "sub_type": {
+                  "type": "string",
+                  "example": "2 BHK"
+                }
+              }
+            }
+          },
+          "price_range": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number",
+                "example": 5000000
+              },
+              "max": {
+                "type": "number",
+                "example": 25000000
+              }
+            },
+            "required": [
+              "min",
+              "max"
+            ]
+          }
+        },
+        "required": [
+          "locations",
+          "property_types",
+          "price_range"
+        ]
+      }
+order: 1000

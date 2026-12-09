@@ -1,0 +1,94 @@
+$kind: http-example
+name: Admin authentication is not configured.
+request:
+  url: "{{baseUrl}}/api/v1/admin/auth/logout"
+  method: DELETE
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "statusCode": 3619.478818522575,
+        "message": "string",
+        "error": "string",
+        "code": "string",
+        "errors": [
+          {
+            "field": "string",
+            "code": "string",
+            "message": "string"
+          },
+          {
+            "field": "string",
+            "code": "string",
+            "message": "string"
+          }
+        ],
+        "path": "string",
+        "timestamp": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "description": "Present on admin body validation, OTP and reset errors."
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field",
+                "code",
+                "message"
+              ]
+            }
+          },
+          "path": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "statusCode",
+          "message"
+        ]
+      }
+order: 3000

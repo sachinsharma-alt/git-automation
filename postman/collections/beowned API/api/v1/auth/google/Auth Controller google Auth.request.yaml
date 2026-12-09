@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/auth/google"
+method: GET
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Auth Controller google Auth.resources/examples
+order: 1000

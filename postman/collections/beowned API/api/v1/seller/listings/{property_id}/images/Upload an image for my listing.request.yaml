@@ -1,0 +1,42 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/seller/listings/:property_id/images"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+pathVariables:
+  - key: property_id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: formdata
+  content:
+    - type: file
+      key: image
+      src: ""
+      description: ""
+    - type: text
+      key: imageType
+      value: cover
+      description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Upload an image for my listing.resources/examples
+order: 2000

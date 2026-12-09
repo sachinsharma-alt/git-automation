@@ -1,0 +1,50 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/properties/:property_id/buy"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: property_id
+    value: string
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "buyerUserId": "eceab773-0090-2da3-6d18-e614a863042c"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "buyerUserId": {
+          "type": "string",
+          "description": "User who is buying the property.",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "buyerUserId"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Properties Controller buy Property.resources/examples
+order: 1000

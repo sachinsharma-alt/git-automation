@@ -1,0 +1,17 @@
+$kind: http-example
+name: Returns details required by property details page, looked up by uid.
+request:
+  url: "{{baseUrl}}/api/v1/properties/uid/:uid/details"
+  method: GET
+  pathVariables:
+    uid: "4713.850943849639"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

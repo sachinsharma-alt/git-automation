@@ -1,0 +1,31 @@
+$kind: http-example
+name: The image is stored and linked to the seller listing.
+request:
+  url: "{{baseUrl}}/api/v1/seller/listings/:property_id/images"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: multipart/form-data
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    property_id: d2ba712f-c875-0127-f105-6b92cbd5d25a
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: image
+        src: ""
+        description: ""
+      - type: text
+        key: imageType
+        value: cover
+        description: ""
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: text
+    content: ""
+order: 1000

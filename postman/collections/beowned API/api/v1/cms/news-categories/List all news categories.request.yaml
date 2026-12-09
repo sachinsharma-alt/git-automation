@@ -1,0 +1,64 @@
+$kind: http-request
+description: Returns a paginated list of news categories. Supports filtering by status and searching by name. Requires ADMIN role.
+url: "{{baseUrl}}/api/v1/cms/news-categories?limit=20&page=1&search=&status=ACTIVE"
+method: GET
+queryParams:
+  - key: limit
+    value: "20"
+    disabled: false
+    description: Items per page (max 100)
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "default": 20
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    disabled: false
+    description: Page number
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "default": 1
+          }
+        }
+      }
+  - key: search
+    value: ""
+    disabled: false
+    description: Search category names
+  - key: status
+    value: ACTIVE
+    disabled: false
+    description: Filter by ACTIVE or INACTIVE
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        }
+      }
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/List all news categories.resources/examples
+order: 1000

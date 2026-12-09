@@ -1,0 +1,43 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/seller/properties/:propertyId/documents"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: application/json
+pathVariables:
+  - key: propertyId
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: formdata
+  content:
+    - type: text
+      key: documentType
+      value: 35134a7d-ec18-0ee3-42a6-f71a1c434ff1,adce6a66-9693-0c5a-5c30-bf192f48d9f2
+      description: Document type UUIDs, ordered to match documentFile.
+    - type: text
+      key: documentFile
+      value: string,string
+      description: PDF, JPG, JPEG, or PNG files; maximum 5 MB per file.
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Upload additional documents for one of my properties.resources/examples
+order: 2000

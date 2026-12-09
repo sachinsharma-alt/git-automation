@@ -1,0 +1,12 @@
+$kind: http-request
+description: Returns active-listing locations, property type options, and the available price range for BUY homepage dropdowns.
+url: "{{baseUrl}}/api/v1/properties/meta"
+method: GET
+headers:
+  Accept: application/json
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Get BUY homepage search metadata.resources/examples
+order: 1000

@@ -1,0 +1,32 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/careers/applications"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+body:
+  type: formdata
+  content:
+    - type: text
+      key: department
+      value: Sales
+      description: ""
+    - type: text
+      key: fullName
+      value: string
+      description: ""
+    - type: text
+      key: email
+      value: 0zyY8Qmbb@YfHpIJKKRiorCTT.kfr
+      description: ""
+    - type: file
+      key: resume
+      src: ""
+      description: ""
+    - type: text
+      key: description
+      value: string
+      description: ""
+settings: {}
+examples: ./.resources/Careers Controller create Application.resources/examples
+order: 1000

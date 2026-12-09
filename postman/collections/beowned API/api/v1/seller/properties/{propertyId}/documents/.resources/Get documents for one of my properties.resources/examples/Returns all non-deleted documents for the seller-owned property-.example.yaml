@@ -1,0 +1,41 @@
+$kind: http-example
+name: Returns all non-deleted documents for the seller-owned property.
+request:
+  url: "{{baseUrl}}/api/v1/seller/properties/:propertyId/documents"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    propertyId: d2ba712f-c875-0127-f105-6b92cbd5d25a
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "Property documents fetched successfully",
+        "data": [
+          {
+            "document_id": "b5c132bf-6f3e-448f-b0c1-6389b89547ae",
+            "document_type": "Agreement for Sale",
+            "file_name": "agreement-for-sale.pdf",
+            "file_url": "/uploads/properties/property-id/documents/file.pdf",
+            "file_size": 345678,
+            "verification_status": "UNDER_REVIEW",
+            "uploaded_date": "2026-07-18T10:00:00.000Z",
+            "last_updated_date": null
+          }
+        ]
+      }
+order: 1000

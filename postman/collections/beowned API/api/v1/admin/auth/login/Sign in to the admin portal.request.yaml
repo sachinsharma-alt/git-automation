@@ -1,0 +1,38 @@
+$kind: http-request
+description: Returns an admin access token and single-use refresh token in JSON, not cookies. Send the access token as a Bearer token to protected admin APIs. Keep credentials out of frontend environment variables and prefer a server-side session.
+url: "{{baseUrl}}/api/v1/admin/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "identifier": "JJ0N2FNBoKG@DuZnjITlJTTcVXaLKvOUjMWg.teo",
+      "password": "string"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "maxLength": 254,
+          "description": "Registered admin email address or existing user UUID",
+          "format": "email"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "identifier",
+        "password"
+      ]
+    }
+settings: {}
+examples: ./.resources/Sign in to the admin portal.resources/examples
+order: 1000

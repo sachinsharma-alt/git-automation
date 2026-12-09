@@ -1,0 +1,43 @@
+$kind: http-example
+name: Blog created successfully with FAQs.
+request:
+  url: "{{baseUrl}}/api/v1/cms/blogs"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "type": "NEWS",
+        "title": "Market Trends Q3 2026",
+        "slug": "market-trends-q3-2026",
+        "imageUrl": "https://example.com/images/blog1.jpg",
+        "imageAltText": "Market trends infographic",
+        "categoryId": "550e8400-e29b-41d4-a716-446655440000",
+        "city": "string",
+        "content": "<p>Market trends show...</p>",
+        "ctaType": "START_SELLING",
+        "ctaUrl": "http://SQRXzoDevyKY.azddKDPdw+J1scLajDZ0b8M9ys,+zyTqIjsbHq82E,quhKBg1Q8KD-Ua,yXJetLAW1DYFnnEMlTBNgB9LC,E0W0Sm,i",
+        "faqs": [
+          {
+            "question": "What are market trends?",
+            "answer": "Market trends are..."
+          },
+          {
+            "question": "What are market trends?",
+            "answer": "Market trends are..."
+          }
+        ]
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: text
+    content: ""
+order: 1000

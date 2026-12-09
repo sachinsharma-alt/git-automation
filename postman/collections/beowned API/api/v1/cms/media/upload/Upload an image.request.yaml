@@ -1,0 +1,33 @@
+$kind: http-request
+description: "Uploads an image file for use in CMS blogs. Maximum file size is 2MB. Accepted formats: JPG, JPEG, PNG, WEBP. Requires ADMIN role."
+url: "{{baseUrl}}/api/v1/cms/media/upload"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "file": "string"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Image file (max 2MB, JPG/JPEG/PNG/WEBP)",
+          "format": "binary"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Upload an image.resources/examples
+order: 1000

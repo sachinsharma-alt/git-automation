@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/zones/eligible-zonal-heads?zone_id=string"
+method: GET
+queryParams:
+  - key: zone_id
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get active admin users and their Zone assignment status.resources/examples
+order: 1000

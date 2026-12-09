@@ -1,0 +1,57 @@
+$kind: http-example
+name: Creates an admin user.
+request:
+  url: "{{baseUrl}}/api/v1/admin-users"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: multipart/form-data
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: firstName
+        value: Jane
+        description: ""
+      - type: text
+        key: lastName
+        value: Doe
+        description: ""
+      - type: text
+        key: workMobileNumber
+        value: "+919876543210"
+        description: ""
+      - type: text
+        key: personalMobileNumber
+        value: "+919876543211"
+        description: ""
+      - type: text
+        key: email
+        value: jane.doe@example.com
+        description: ""
+      - type: text
+        key: roleId
+        value: role-uuid
+        description: ""
+      - type: text
+        key: zone_id
+        value: "[object Object]"
+        description: Optional. When provided, team_ids and pincode_ids are required (at least one each). Use null or an empty value to clear it during update.
+      - type: text
+        key: team_ids
+        value: 08d7c6fe-17cb-41c4-a9f9-4cff1df43ac8,bf2d09a8-1f71-4c11-ac7d-1d715377705c
+        description: Required (at least one) when zone_id is provided. Unique teams in zone_id.
+      - type: text
+        key: pincode_ids
+        value: f8b1b901-2b02-4adb-8f3b-a010ee5e6d27,a8b42210-ee02-4796-9e06-d72b7b1cb8ef
+        description: Required (at least one) when zone_id is provided. Unique pincodes in zone_id.
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: text
+    content: ""
+order: 1000

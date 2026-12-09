@@ -1,0 +1,21 @@
+$kind: http-example
+name: The zone has active user or Team assignments.
+request:
+  url: "{{baseUrl}}/api/v1/zones/:id"
+  method: DELETE
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 3000

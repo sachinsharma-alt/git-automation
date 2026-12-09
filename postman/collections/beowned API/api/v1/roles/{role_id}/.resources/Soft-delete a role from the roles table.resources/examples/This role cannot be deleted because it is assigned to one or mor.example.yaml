@@ -1,0 +1,21 @@
+$kind: http-example
+name: This role cannot be deleted because it is assigned to one or more users.
+request:
+  url: "{{baseUrl}}/api/v1/roles/:role_id"
+  method: DELETE
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    role_id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 2000

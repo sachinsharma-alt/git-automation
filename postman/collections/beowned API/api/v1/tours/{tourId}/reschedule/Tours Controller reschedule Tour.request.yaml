@@ -1,0 +1,49 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/tours/:tourId/reschedule"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: tourId
+    value: string
+    disabled: false
+    description: Tour UUID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "scheduled_date": "2026-07-25",
+      "scheduled_time": "14:00:00",
+      "meeting_mode": "LIVE_VIDEO",
+      "meeting_location": "Kharghar, Navi Mumbai"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "example": {
+        "scheduled_date": "2026-07-25",
+        "scheduled_time": "14:00:00",
+        "meeting_mode": "LIVE_VIDEO",
+        "meeting_location": "Kharghar, Navi Mumbai"
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Tours Controller reschedule Tour.resources/examples
+order: 1000

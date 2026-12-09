@@ -1,0 +1,76 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/teams/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: Team ID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "team_name": "Marketing Team",
+      "zone_id": "86396c30-c756-fdff-3975-de4e095bf6af",
+      "lead_user_id": "b0abef4d-82f7-f9ba-1a96-70b64c428551",
+      "lead_admin_user_id": "1e8d403c-74b1-df9e-4e02-df8feecee71f",
+      "pincode_ids": [
+        "47497044-e0e8-9472-1b75-ad2acf078fad"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "team_name": {
+          "type": "string",
+          "example": "Marketing Team"
+        },
+        "zone_id": {
+          "type": "string",
+          "description": "Optional when keeping the team in its current zone.",
+          "format": "uuid"
+        },
+        "lead_user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lead_admin_user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "pincode_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "required": [
+        "team_name"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update a team.resources/examples
+order: 2000

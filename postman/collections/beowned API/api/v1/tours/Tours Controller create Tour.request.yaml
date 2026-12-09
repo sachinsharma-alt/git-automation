@@ -1,0 +1,37 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/tours"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "meeting_mode": "LIVE_VIDEO",
+      "property_id": "4018e2c3-8b9d-4fc5-ab1b-56a36d379b15",
+      "scheduled_date": "2026-07-19",
+      "scheduled_time": "12:00:00"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "example": {
+        "meeting_mode": "LIVE_VIDEO",
+        "property_id": "4018e2c3-8b9d-4fc5-ab1b-56a36d379b15",
+        "scheduled_date": "2026-07-19",
+        "scheduled_time": "12:00:00"
+      },
+      "required": [
+        "property_id",
+        "scheduled_date",
+        "scheduled_time"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Tours Controller create Tour.resources/examples
+order: 2000

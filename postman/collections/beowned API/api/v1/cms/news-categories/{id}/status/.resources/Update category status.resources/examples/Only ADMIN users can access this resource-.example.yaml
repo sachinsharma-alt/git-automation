@@ -1,0 +1,29 @@
+$kind: http-example
+name: Only ADMIN users can access this resource.
+request:
+  url: "{{baseUrl}}/api/v1/cms/news-categories/:id/status"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: id
+      value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+      disabled: false
+      description: Category UUID
+  body:
+    type: json
+    content: |-
+      {
+        "status": "INACTIVE"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 3000

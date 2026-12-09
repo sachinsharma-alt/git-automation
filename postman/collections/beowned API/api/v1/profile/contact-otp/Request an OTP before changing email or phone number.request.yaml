@@ -1,0 +1,48 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/profile/contact-otp"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "purpose": "CHANGE_EMAIL",
+      "value": "new-email@example.com",
+      "method": "sms"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "CHANGE_EMAIL",
+            "CHANGE_MOBILE"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "example": "sms",
+          "description": "Delivery method for CHANGE_MOBILE OTP. Defaults to SMS."
+        },
+        "value": {
+          "type": "string",
+          "example": "new-email@example.com",
+          "description": "New email for CHANGE_EMAIL or new mobile for CHANGE_MOBILE."
+        }
+      },
+      "required": [
+        "purpose",
+        "value"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Request an OTP before changing email or phone number.resources/examples
+order: 1000

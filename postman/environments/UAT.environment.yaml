@@ -1,0 +1,12 @@
+name: UAT
+values:
+  - key: baseurl
+    value: ''
+  - key: new_mobile
+    value: ''
+  - key: new_email
+    value: ''
+  - key: new_firstName
+    value: ''
+  - key: new_lastName
+    value: ''

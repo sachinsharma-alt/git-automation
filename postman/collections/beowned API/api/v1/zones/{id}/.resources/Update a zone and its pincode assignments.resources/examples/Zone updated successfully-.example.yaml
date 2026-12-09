@@ -1,0 +1,30 @@
+$kind: http-example
+name: Zone updated successfully.
+request:
+  url: "{{baseUrl}}/api/v1/zones/:id"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: string
+  body:
+    type: json
+    content: |-
+      {
+        "zone_name": "string",
+        "pincode_ids": [
+          "0b03edca-5536-7d32-12db-80273d875dbe"
+        ],
+        "zonal_head_id": "a1069df3-3f20-ca7e-d9cf-78e9718e762b"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

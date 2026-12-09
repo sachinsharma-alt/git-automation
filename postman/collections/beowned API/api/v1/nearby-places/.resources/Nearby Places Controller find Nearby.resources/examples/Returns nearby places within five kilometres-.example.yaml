@@ -1,0 +1,19 @@
+$kind: http-example
+name: Returns nearby places within five kilometres.
+request:
+  url: "{{baseUrl}}/api/v1/nearby-places?lat=19.1435&lng=73.0013&category=hospital"
+  method: GET
+  queryParams:
+    lat: "19.1435"
+    lng: "73.0013"
+    category: hospital
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

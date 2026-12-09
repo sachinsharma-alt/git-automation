@@ -1,0 +1,55 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/teams"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "team_name": "Marketing Team",
+      "zone_id": "6a41ec66-18b1-44fe-b0d9-5e30d46bcfcb",
+      "pincode_ids": [
+        "23ee770b-daf4-fca0-f6c0-4e6d05e1eb39"
+      ],
+      "lead_admin_user_id": "2883f1fd-9e48-a99f-676b-b889d8bac2bd"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "team_name": {
+          "type": "string",
+          "example": "Marketing Team"
+        },
+        "zone_id": {
+          "type": "string",
+          "example": "6a41ec66-18b1-44fe-b0d9-5e30d46bcfcb",
+          "format": "uuid"
+        },
+        "lead_admin_user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "pincode_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "required": [
+        "team_name",
+        "zone_id",
+        "pincode_ids"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Create a team.resources/examples
+order: 2000

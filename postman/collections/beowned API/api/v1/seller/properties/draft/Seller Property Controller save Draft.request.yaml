@@ -1,0 +1,38 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/seller/properties/draft"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "property_id": "4018e2c3-8b9d-4fc5-ab1b-56a36d379b15",
+      "section": "type",
+      "data": {
+        "propertyType": "residential"
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "example": {
+        "property_id": "4018e2c3-8b9d-4fc5-ab1b-56a36d379b15",
+        "section": "type",
+        "data": {
+          "propertyType": "residential"
+        }
+      },
+      "required": [
+        "section",
+        "data"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Seller Property Controller save Draft.resources/examples
+order: 2000

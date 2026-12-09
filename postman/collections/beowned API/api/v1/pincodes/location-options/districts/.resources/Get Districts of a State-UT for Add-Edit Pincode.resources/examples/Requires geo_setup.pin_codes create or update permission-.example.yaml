@@ -1,0 +1,21 @@
+$kind: http-example
+name: Requires geo_setup.pin_codes create or update permission.
+request:
+  url: "{{baseUrl}}/api/v1/pincodes/location-options/districts?state=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    state: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 3000

@@ -1,0 +1,15 @@
+$kind: http-example
+name: Redirects to Google OAuth consent screen.
+request:
+  url: "{{baseUrl}}/api/v1/auth/google"
+  method: GET
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

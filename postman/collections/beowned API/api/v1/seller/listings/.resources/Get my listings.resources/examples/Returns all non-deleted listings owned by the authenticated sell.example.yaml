@@ -1,0 +1,41 @@
+$kind: http-example
+name: Returns all non-deleted listings owned by the authenticated seller.
+request:
+  url: "{{baseUrl}}/api/v1/seller/listings"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "Seller listings fetched successfully",
+        "data": [
+          {
+            "property_id": "7e3d1c7c-6c6b-4b5f-9ae0-98c34e8c1234",
+            "title": "Jai Malhar CHS",
+            "price": "18000000",
+            "cover_image": "/uploads/properties/7e3d1c7c/cover.jpg",
+            "property_type": "Residential",
+            "sub_type": "Apartment",
+            "bedrooms": 2,
+            "carpet_area": "1850",
+            "status": "Available",
+            "is_active": true
+          }
+        ]
+      }
+order: 1000

@@ -1,0 +1,34 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/seller/properties/:propertyId/documents"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: propertyId
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get documents for one of my properties.resources/examples
+order: 1000

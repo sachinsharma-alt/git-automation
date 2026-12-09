@@ -1,0 +1,68 @@
+$kind: http-request
+description: Returns a paginated list of published blogs. Supports optional filtering by type, categoryId, city, and search.
+url: "{{baseUrl}}/api/v1/blogs?limit=15&page=1&search=&city=&categoryId=&type=MARKET_INTELLIGENCE"
+method: GET
+queryParams:
+  - key: limit
+    value: "15"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "default": 15
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "default": 1
+          }
+        }
+      }
+  - key: search
+    value: ""
+    disabled: false
+    description: ""
+  - key: city
+    value: ""
+    disabled: false
+    description: ""
+  - key: categoryId
+    value: ""
+    disabled: false
+    description: ""
+  - key: type
+    value: MARKET_INTELLIGENCE
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "NEWS",
+              "MARKET_INTELLIGENCE"
+            ]
+          }
+        }
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/List published blogs with filters and pagination.resources/examples
+order: 4000

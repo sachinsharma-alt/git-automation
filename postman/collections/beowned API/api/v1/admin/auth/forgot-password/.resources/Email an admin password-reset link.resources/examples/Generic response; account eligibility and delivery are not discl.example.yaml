@@ -1,0 +1,52 @@
+$kind: http-example
+name: Generic response; account eligibility and delivery are not disclosed.
+request:
+  url: "{{baseUrl}}/api/v1/admin/auth/forgot-password"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "admin@beowned.com"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "If an eligible account exists, a password reset link has been sent.",
+        "expiresIn": "10m",
+        "resendAfterSeconds": 60
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "If an eligible account exists, a password reset link has been sent."
+          },
+          "expiresIn": {
+            "type": "string",
+            "example": "10m",
+            "description": "Reset-link lifetime."
+          },
+          "resendAfterSeconds": {
+            "type": "number",
+            "example": 60
+          }
+        },
+        "required": [
+          "message",
+          "expiresIn",
+          "resendAfterSeconds"
+        ]
+      }
+order: 1000

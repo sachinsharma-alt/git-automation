@@ -1,0 +1,21 @@
+$kind: http-example
+name: Removes a property from the current buyer’s liked properties.
+request:
+  url: "{{baseUrl}}/api/v1/buyer/dashboard/liked-properties/:property_id"
+  method: DELETE
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    property_id: d2ba712f-c875-0127-f105-6b92cbd5d25a
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,21 @@
+$kind: http-example
+name: Listing is already inactive.
+request:
+  url: "{{baseUrl}}/api/v1/seller/properties/:propertyId/status/withdraw"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    propertyId: d2ba712f-c875-0127-f105-6b92cbd5d25a
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 5000

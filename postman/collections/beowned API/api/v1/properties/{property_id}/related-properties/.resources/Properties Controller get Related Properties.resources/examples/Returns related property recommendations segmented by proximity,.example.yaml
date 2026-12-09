@@ -1,0 +1,17 @@
+$kind: http-example
+name: Returns related property recommendations segmented by proximity, BHK, property type, and price for the property details page.
+request:
+  url: "{{baseUrl}}/api/v1/properties/:property_id/related-properties"
+  method: GET
+  pathVariables:
+    property_id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

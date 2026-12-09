@@ -1,0 +1,32 @@
+$kind: http-example
+name: Access denied.
+request:
+  url: "{{baseUrl}}/api/v1/tours/:tourId/reschedule"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: tourId
+      value: string
+      disabled: false
+      description: Tour UUID
+  body:
+    type: json
+    content: |-
+      {
+        "scheduled_date": "2026-07-25",
+        "scheduled_time": "14:00:00",
+        "meeting_mode": "LIVE_VIDEO",
+        "meeting_location": "Kharghar, Navi Mumbai"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 3000

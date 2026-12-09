@@ -1,0 +1,22 @@
+$kind: http-example
+name: state is required; district is an optional filter.
+request:
+  url: "{{baseUrl}}/api/v1/zones/available-pincodes?district=string&state=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    district: string
+    state: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

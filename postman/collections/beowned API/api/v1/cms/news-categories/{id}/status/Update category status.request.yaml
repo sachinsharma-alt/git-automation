@@ -1,0 +1,55 @@
+$kind: http-request
+description: Updates the status (ACTIVE or INACTIVE) of a news category. Requires ADMIN role.
+url: "{{baseUrl}}/api/v1/cms/news-categories/:id/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: Category UUID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "status": "INACTIVE"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "INACTIVE"
+          ],
+          "example": "INACTIVE",
+          "description": "New status"
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update category status.resources/examples
+order: 1000

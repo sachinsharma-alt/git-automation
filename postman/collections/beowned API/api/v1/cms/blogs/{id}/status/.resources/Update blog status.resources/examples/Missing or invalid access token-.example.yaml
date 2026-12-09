@@ -1,0 +1,29 @@
+$kind: http-example
+name: Missing or invalid access token.
+request:
+  url: "{{baseUrl}}/api/v1/cms/blogs/:id/status"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: id
+      value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+      disabled: false
+      description: Blog UUID
+  body:
+    type: json
+    content: |-
+      {
+        "status": "PUBLISHED"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,40 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/zones/available-pincodes?district=string&district=string&state=string"
+method: GET
+queryParams:
+  - key: district
+    value: string
+    disabled: false
+    description: ""
+    $type: array
+  - key: district
+    value: string
+    disabled: false
+    description: ""
+  - key: state
+    value: string
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get pincode assignments for selected location filters.resources/examples
+order: 1000

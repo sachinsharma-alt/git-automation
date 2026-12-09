@@ -1,0 +1,35 @@
+$kind: http-example
+name: Invalid team update payload.
+request:
+  url: "{{baseUrl}}/api/v1/teams/:id"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: id
+      value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+      disabled: false
+      description: Team ID
+  body:
+    type: json
+    content: |-
+      {
+        "team_name": "Marketing Team",
+        "zone_id": "86396c30-c756-fdff-3975-de4e095bf6af",
+        "lead_user_id": "b0abef4d-82f7-f9ba-1a96-70b64c428551",
+        "lead_admin_user_id": "1e8d403c-74b1-df9e-4e02-df8feecee71f",
+        "pincode_ids": [
+          "47497044-e0e8-9472-1b75-ad2acf078fad"
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

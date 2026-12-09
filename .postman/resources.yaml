@@ -1,0 +1,13 @@
+workspace:
+  id: 1e036c1c-c58f-4490-a2e7-1e91d88e7eca
+
+localResources:
+  specs:
+    - ../postman/specs/beowned API/docs-json.json
+    - ../postman/specs/beowned API-1/docs-json updated.json
+    - ../postman/specs/beowned API-2/docs-json updated.json
+resourceNameMappings:
+  specs:
+    - ../postman/specs/beowned API/docs-json.json: beowned API
+    - ../postman/specs/beowned API-1/docs-json updated.json: beowned API
+    - ../postman/specs/beowned API-2/docs-json updated.json: beowned API

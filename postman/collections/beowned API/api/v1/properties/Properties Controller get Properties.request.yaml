@@ -1,0 +1,169 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/properties?sortOrder=desc&sortBy=newest&radius=4713.850943849639&lng=4713.850943849639&lat=4713.850943849639&state=string&city=string&amenities=string&possessionStatus=string&parking=4713.850943849639&facing=string&furnishingType=string&bathrooms=4713.850943849639&bhk=2,3&maxArea=4713.850943849639&minArea=4713.850943849639&maxPrice=4713.850943849639&minPrice=4713.850943849639&subType=Apartment,Villa&search=string&pageSize=4713.850943849639&page=4713.850943849639"
+method: GET
+queryParams:
+  - key: sortOrder
+    value: desc
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      }
+  - key: sortBy
+    value: newest
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "price",
+              "area",
+              "distance"
+            ]
+          }
+        }
+      }
+  - key: radius
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: lng
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: lat
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: state
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: city
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: amenities
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: possessionStatus
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: parking
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: facing
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: furnishingType
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: bathrooms
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: bhk
+    value: 2,3
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "2,3"
+          }
+        }
+      }
+  - key: maxArea
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: minArea
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: maxPrice
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: minPrice
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: subType
+    value: Apartment,Villa
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "Apartment,Villa"
+          }
+        }
+      }
+  - key: search
+    value: string
+    disabled: false
+    description: ""
+    $type: string
+  - key: pageSize
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: page
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Properties Controller get Properties.resources/examples
+order: 5000

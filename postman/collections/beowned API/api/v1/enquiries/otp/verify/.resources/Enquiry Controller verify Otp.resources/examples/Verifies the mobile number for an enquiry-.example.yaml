@@ -1,0 +1,15 @@
+$kind: http-example
+name: Verifies the mobile number for an enquiry.
+request:
+  url: "{{baseUrl}}/api/v1/enquiries/otp/verify"
+  method: POST
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

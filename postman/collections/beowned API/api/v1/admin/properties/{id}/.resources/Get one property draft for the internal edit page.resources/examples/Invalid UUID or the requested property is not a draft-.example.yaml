@@ -1,0 +1,30 @@
+$kind: http-example
+name: Invalid UUID or the requested property is not a draft.
+request:
+  url: "{{baseUrl}}/api/v1/admin/properties/:id"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: d2ba712f-c875-0127-f105-6b92cbd5d25a
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "statusCode": 400,
+        "message": "Request validation failed.",
+        "error": "Bad Request"
+      }
+order: 2000

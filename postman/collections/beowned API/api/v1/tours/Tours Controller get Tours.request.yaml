@@ -1,0 +1,25 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/tours?pageSize=4713.850943849639&page=4713.850943849639"
+method: GET
+queryParams:
+  - key: pageSize
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+  - key: page
+    value: "4713.850943849639"
+    disabled: false
+    description: ""
+    $type: number
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Tours Controller get Tours.resources/examples
+order: 1000

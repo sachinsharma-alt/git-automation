@@ -1,0 +1,44 @@
+$kind: http-example
+name: Invalid query parameters.
+request:
+  url: "{{baseUrl}}/api/v1/pincodes?zone_ids=string&district=string&state=string&pageSize=10&page=1&search=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    - key: zone_ids
+      value: string
+      disabled: false
+      description: Zone UUIDs. Repeat the param or pass comma-separated values. Max 50 values.
+    - key: district
+      value: string
+      disabled: false
+      description: Repeat the param or pass comma-separated values. Max 50 values, 100 characters each.
+    - key: state
+      value: string
+      disabled: false
+      description: Repeat the param or pass comma-separated values. Max 50 values, 100 characters each.
+    - key: pageSize
+      value: "10"
+      disabled: false
+      description: Maximum 100.
+    - key: page
+      value: "1"
+      disabled: false
+      description: ""
+    - key: search
+      value: string
+      disabled: false
+      description: Matches pincode, area name, state, district or zone name. Max 100 characters; % and _ are matched literally.
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

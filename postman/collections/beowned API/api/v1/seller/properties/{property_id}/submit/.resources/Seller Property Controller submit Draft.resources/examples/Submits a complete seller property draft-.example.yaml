@@ -1,0 +1,21 @@
+$kind: http-example
+name: Submits a complete seller property draft.
+request:
+  url: "{{baseUrl}}/api/v1/seller/properties/:property_id/submit"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    property_id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

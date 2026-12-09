@@ -1,0 +1,55 @@
+$kind: http-request
+description: Updates the status (DRAFT or PUBLISHED). When PUBLISHED, publishedAt is set automatically. Requires ADMIN role.
+url: "{{baseUrl}}/api/v1/cms/blogs/:id/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: Blog UUID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "status": "PUBLISHED"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "PUBLISHED"
+          ],
+          "example": "PUBLISHED",
+          "description": "New status"
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update blog status.resources/examples
+order: 1000

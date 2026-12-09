@@ -1,0 +1,19 @@
+$kind: http-example
+name: The authenticated user is not a seller.
+request:
+  url: "{{baseUrl}}/api/v1/seller/listings"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 3000

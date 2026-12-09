@@ -1,0 +1,28 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/properties/amenities?propertyType=commercial"
+method: GET
+queryParams:
+  - key: propertyType
+    value: commercial
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "commercial"
+            ]
+          }
+        }
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Properties Controller get Amenities.resources/examples
+order: 1000

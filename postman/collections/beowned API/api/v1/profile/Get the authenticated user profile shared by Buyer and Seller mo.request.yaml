@@ -1,0 +1,15 @@
+$kind: http-request
+name: Get the authenticated user profile shared by Buyer and Seller modes
+description: ""
+url: "{{baseUrl}}/api/v1/profile"
+method: GET
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get the authenticated user profile shared by Buyer and Seller mo.resources/examples
+order: 1000

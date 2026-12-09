@@ -1,0 +1,28 @@
+$kind: http-example
+name: Creates or updates one section of a property draft.
+request:
+  url: "{{baseUrl}}/api/v1/seller/properties/draft"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "property_id": "4018e2c3-8b9d-4fc5-ab1b-56a36d379b15",
+        "section": "type",
+        "data": {
+          "propertyType": "residential"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

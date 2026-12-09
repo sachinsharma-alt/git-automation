@@ -1,0 +1,29 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/roles"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "SEO Executive",
+      "description": "Manage SEO related CMS content",
+      "permissions": [
+        {
+          "permission_key": "cms.blogs",
+          "read": true,
+          "create": true,
+          "update": true,
+          "delete": false
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Create a role with its selected permissions.resources/examples
+order: 2000

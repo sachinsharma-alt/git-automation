@@ -1,0 +1,42 @@
+$kind: http-example
+name: Returns all matching properties. Pagination is optional.
+request:
+  url: "{{baseUrl}}/api/v1/properties?sortOrder=desc&sortBy=newest&radius=4713.850943849639&lng=4713.850943849639&lat=4713.850943849639&state=string&city=string&amenities=string&possessionStatus=string&parking=4713.850943849639&facing=string&furnishingType=string&bathrooms=4713.850943849639&bhk=2,3&maxArea=4713.850943849639&minArea=4713.850943849639&maxPrice=4713.850943849639&minPrice=4713.850943849639&subType=Apartment,Villa&search=string&pageSize=4713.850943849639&page=4713.850943849639"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    sortOrder: desc
+    sortBy: newest
+    radius: "4713.850943849639"
+    lng: "4713.850943849639"
+    lat: "4713.850943849639"
+    state: string
+    city: string
+    amenities: string
+    possessionStatus: string
+    parking: "4713.850943849639"
+    facing: string
+    furnishingType: string
+    bathrooms: "4713.850943849639"
+    bhk: 2,3
+    maxArea: "4713.850943849639"
+    minArea: "4713.850943849639"
+    maxPrice: "4713.850943849639"
+    minPrice: "4713.850943849639"
+    subType: Apartment,Villa
+    search: string
+    pageSize: "4713.850943849639"
+    page: "4713.850943849639"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

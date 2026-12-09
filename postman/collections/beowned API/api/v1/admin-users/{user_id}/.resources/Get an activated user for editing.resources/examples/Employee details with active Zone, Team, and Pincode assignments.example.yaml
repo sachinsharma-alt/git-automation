@@ -1,0 +1,21 @@
+$kind: http-example
+name: Employee details with active Zone, Team, and Pincode assignments for editing.
+request:
+  url: "{{baseUrl}}/api/v1/admin-users/:user_id"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    user_id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

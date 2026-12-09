@@ -1,0 +1,21 @@
+$kind: http-example
+name: Active admin users with disabled reasons for other Zones.
+request:
+  url: "{{baseUrl}}/api/v1/zones/eligible-zonal-heads?zone_id=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    zone_id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

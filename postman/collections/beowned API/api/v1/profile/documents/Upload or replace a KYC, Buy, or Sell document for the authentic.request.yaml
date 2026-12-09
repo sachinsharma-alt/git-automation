@@ -1,0 +1,33 @@
+$kind: http-request
+name: Upload or replace a KYC, Buy, or Sell document for the authenticated user
+description: ""
+url: "{{baseUrl}}/api/v1/profile/documents"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+body:
+  type: formdata
+  content:
+    - type: text
+      key: scope
+      value: SELL
+      description: ""
+    - type: text
+      key: documentCode
+      value: AADHAAR_CARD
+      description: ""
+    - type: text
+      key: documentName
+      value: Aadhaar Card
+      description: ""
+    - type: file
+      key: documentFile
+      src: ""
+      description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Upload or replace a KYC, Buy, or Sell document for the authentic.resources/examples
+order: 2000

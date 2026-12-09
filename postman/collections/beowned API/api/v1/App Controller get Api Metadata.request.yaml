@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1"
+method: GET
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/App Controller get Api Metadata.resources/examples
+order: 1000

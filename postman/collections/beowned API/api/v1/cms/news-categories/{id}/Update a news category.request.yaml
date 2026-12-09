@@ -1,0 +1,57 @@
+$kind: http-request
+description: Updates an existing news category by its UUID. Requires ADMIN role.
+url: "{{baseUrl}}/api/v1/cms/news-categories/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: Category UUID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Market Updates Revised",
+      "description": "Updated description"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Market Updates Revised",
+          "description": "Category name"
+        },
+        "description": {
+          "type": "string",
+          "example": "Updated description",
+          "description": "Category description"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update a news category.resources/examples
+order: 2000

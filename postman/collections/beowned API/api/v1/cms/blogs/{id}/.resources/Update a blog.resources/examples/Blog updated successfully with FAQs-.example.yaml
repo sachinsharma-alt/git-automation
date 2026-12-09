@@ -1,0 +1,50 @@
+$kind: http-example
+name: Blog updated successfully with FAQs.
+request:
+  url: "{{baseUrl}}/api/v1/cms/blogs/:id"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: id
+      value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+      disabled: false
+      description: Blog UUID
+  body:
+    type: json
+    content: |-
+      {
+        "type": "NEWS",
+        "title": "Market Trends Updated",
+        "slug": "market-trends-updated",
+        "imageUrl": "https://example.com/images/blog1.jpg",
+        "imageAltText": "Updated market trends",
+        "categoryId": "550e8400-e29b-41d4-a716-446655440000",
+        "city": "string",
+        "content": "<p>Updated content...</p>",
+        "ctaType": "START_BUYING_SELLING",
+        "ctaUrl": "http://EVZkBFqUtiGtQnQNJJuYiCWANZFbY.rkeZHBaR65LyixJVwP1NB48",
+        "faqs": [
+          {
+            "id": "72b4ddc9-7d9e-10fe-45db-b102d90e0388",
+            "question": "Updated question?",
+            "answer": "Updated answer."
+          },
+          {
+            "id": "b29485e7-73f7-8af2-8808-1e201b272d69",
+            "question": "Updated question?",
+            "answer": "Updated answer."
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

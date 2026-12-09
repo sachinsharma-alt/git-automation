@@ -1,0 +1,24 @@
+$kind: http-example
+name: Pincode not found.
+request:
+  url: "{{baseUrl}}/api/v1/pincodes/:id"
+  method: DELETE
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: id
+      value: string
+      disabled: false
+      description: Pincode UUID
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 4000

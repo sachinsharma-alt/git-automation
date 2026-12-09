@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/admin/swagger-login/authenticate"
+method: POST
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Admin Swagger Login Controller authenticate.resources/examples
+order: 1000

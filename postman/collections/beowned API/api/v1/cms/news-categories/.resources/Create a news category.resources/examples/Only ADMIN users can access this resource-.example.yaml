@@ -1,0 +1,25 @@
+$kind: http-example
+name: Only ADMIN users can access this resource.
+request:
+  url: "{{baseUrl}}/api/v1/cms/news-categories"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Market Updates",
+        "description": "Latest market news and updates"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 3000

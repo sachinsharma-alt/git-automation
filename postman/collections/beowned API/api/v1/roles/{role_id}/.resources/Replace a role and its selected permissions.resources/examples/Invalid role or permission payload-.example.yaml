@@ -1,0 +1,21 @@
+$kind: http-example
+name: Invalid role or permission payload.
+request:
+  url: "{{baseUrl}}/api/v1/roles/:role_id"
+  method: PUT
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    role_id: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

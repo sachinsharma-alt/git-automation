@@ -1,0 +1,236 @@
+$kind: http-request
+description: Updates an existing blog. Reconciles associated FAQs (updates existing, creates new, soft-deletes removed). Requires ADMIN role.
+url: "{{baseUrl}}/api/v1/cms/blogs/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: Blog UUID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "type": "NEWS",
+      "title": "Market Trends Updated",
+      "slug": "market-trends-updated",
+      "imageUrl": "https://example.com/images/blog1.jpg",
+      "imageAltText": "Updated market trends",
+      "categoryId": "550e8400-e29b-41d4-a716-446655440000",
+      "city": "string",
+      "content": "<p>Updated content...</p>",
+      "ctaType": "START_BUYING_SELLING",
+      "ctaUrl": "http://EVZkBFqUtiGtQnQNJJuYiCWANZFbY.rkeZHBaR65LyixJVwP1NB48",
+      "faqs": [
+        {
+          "id": "72b4ddc9-7d9e-10fe-45db-b102d90e0388",
+          "question": "Updated question?",
+          "answer": "Updated answer."
+        },
+        {
+          "id": "b29485e7-73f7-8af2-8808-1e201b272d69",
+          "question": "Updated question?",
+          "answer": "Updated answer."
+        }
+      ]
+    }
+  $type: |-
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "NEWS"
+              ],
+              "description": "Blog type"
+            },
+            "title": {
+              "type": "string",
+              "example": "Market Trends Updated",
+              "description": "Blog title"
+            },
+            "slug": {
+              "type": "string",
+              "example": "market-trends-updated",
+              "description": "URL-friendly slug"
+            },
+            "imageUrl": {
+              "type": "string",
+              "example": "https://example.com/images/blog1.jpg",
+              "description": "Blog image URL",
+              "format": "uri"
+            },
+            "imageAltText": {
+              "type": "string",
+              "example": "Updated market trends",
+              "description": "Image alt text"
+            },
+            "categoryId": {
+              "type": "string",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "description": "Category UUID (required for NEWS)",
+              "format": "uuid"
+            },
+            "city": {
+              "type": "string",
+              "description": "City (not used for NEWS)"
+            },
+            "content": {
+              "type": "string",
+              "example": "<p>Updated content...</p>",
+              "description": "Blog content/body"
+            },
+            "ctaType": {
+              "type": "string",
+              "enum": [
+                "START_BUYING",
+                "START_SELLING",
+                "START_BUYING_SELLING"
+              ],
+              "description": "CTA type"
+            },
+            "ctaUrl": {
+              "type": "string",
+              "description": "CTA URL",
+              "format": "uri"
+            },
+            "faqs": {
+              "type": "array",
+              "description": "FAQ items — provide id for existing, omit for new",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "FAQ UUID (existing only)",
+                    "format": "uuid"
+                  },
+                  "question": {
+                    "type": "string",
+                    "example": "Updated question?"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "example": "Updated answer."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "MARKET_INTELLIGENCE"
+              ],
+              "description": "Blog type"
+            },
+            "title": {
+              "type": "string",
+              "example": "Mumbai Report Updated",
+              "description": "Blog title"
+            },
+            "slug": {
+              "type": "string",
+              "example": "mumbai-report-updated",
+              "description": "URL-friendly slug"
+            },
+            "imageUrl": {
+              "type": "string",
+              "example": "https://example.com/images/blog2.jpg",
+              "description": "Blog image URL",
+              "format": "uri"
+            },
+            "imageAltText": {
+              "type": "string",
+              "example": "Updated Mumbai report",
+              "description": "Image alt text"
+            },
+            "categoryId": {
+              "type": "string",
+              "description": "Category UUID (optional)",
+              "format": "uuid"
+            },
+            "city": {
+              "type": "string",
+              "enum": [
+                "Mumbai",
+                "Navi Mumbai",
+                "Pune"
+              ],
+              "example": "Pune",
+              "description": "City (required)"
+            },
+            "content": {
+              "type": "string",
+              "example": "<p>Updated Pune market...</p>",
+              "description": "Blog content/body"
+            },
+            "ctaType": {
+              "type": "string",
+              "enum": [
+                "START_BUYING",
+                "START_SELLING",
+                "START_BUYING_SELLING"
+              ],
+              "description": "CTA type"
+            },
+            "ctaUrl": {
+              "type": "string",
+              "description": "CTA URL",
+              "format": "uri"
+            },
+            "faqs": {
+              "type": "array",
+              "description": "FAQ items",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "FAQ UUID (existing only)",
+                    "format": "uuid"
+                  },
+                  "question": {
+                    "type": "string",
+                    "example": "Updated question?"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "example": "Updated answer."
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update a blog.resources/examples
+order: 2000

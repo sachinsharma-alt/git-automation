@@ -1,0 +1,31 @@
+$kind: http-request
+description: A successful refresh rotates the refresh token. Reusing an old token revokes the session. Coordinate refreshes across requests and browser tabs, replace both tokens together and require a new login if the outcome is unknown.
+url: "{{baseUrl}}/api/v1/admin/auth/refresh"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "refreshToken": "string"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "refreshToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "description": "Current unused admin refresh token."
+        }
+      },
+      "required": [
+        "refreshToken"
+      ]
+    }
+settings: {}
+examples: ./.resources/Refresh an admin session.resources/examples
+order: 1000

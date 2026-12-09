@@ -1,0 +1,32 @@
+$kind: http-request
+description: Makes the seller-owned listing inactive and records a WITHDRAWN status. The property and its documents are retained.
+url: "{{baseUrl}}/api/v1/seller/properties/:propertyId/status/withdraw"
+method: POST
+pathVariables:
+  - key: propertyId
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Withdraw one of my listings.resources/examples
+order: 1000

@@ -1,0 +1,96 @@
+$kind: http-example
+name: Invalid request body or reset authorization.
+request:
+  url: "{{baseUrl}}/api/v1/admin/auth/reset-password"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "resetToken": "string",
+        "newPassword": "stringstring",
+        "confirmPassword": "string"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "statusCode": 3619.478818522575,
+        "message": "string",
+        "error": "string",
+        "code": "string",
+        "errors": [
+          {
+            "field": "string",
+            "code": "string",
+            "message": "string"
+          },
+          {
+            "field": "string",
+            "code": "string",
+            "message": "string"
+          }
+        ],
+        "path": "string",
+        "timestamp": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "description": "Present on admin body validation, OTP and reset errors."
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field",
+                "code",
+                "message"
+              ]
+            }
+          },
+          "path": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "statusCode",
+          "message"
+        ]
+      }
+order: 2000

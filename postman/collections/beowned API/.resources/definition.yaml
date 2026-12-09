@@ -1,0 +1,24 @@
+$kind: collection
+description: |-
+  # beowned API
+
+  Backend API collection for the beowned property marketplace, covering buyer, seller, and admin workflows.
+
+  ## What's inside
+  All requests live under `api/v1`, grouped by domain:
+  - **Authentication & profile:** `auth` (login, OTP registration, forgot password), `profile`
+  - **Marketplace:** `properties`, `buyer`, `seller` (property drafts, media, submission for review), `tours`, `enquiries`
+  - **Locations:** `location`, `zones`, `pincodes`, `nearby-places`
+  - **Content:** `blogs`, `careers`, `cms`
+  - **Administration:** `admin`, `admin-users`, `roles`, `teams`
+  - **Utility:** `health`, `test`, plus an API metadata endpoint
+
+  ## Getting started
+  1. Select the `UAT` environment.
+  2. Set `baseUrl` to the target server.
+  3. Call an `auth` login request to get a token, then run the protected requests.
+
+  ## Use it to
+  Explore, manually test, and validate the beowned backend endpoints end to end.
+variables:
+  baseUrl: /

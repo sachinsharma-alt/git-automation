@@ -1,0 +1,39 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/buyer/properties/:property_id/purchase-draft"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: property_id
+    value: string
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "section": "financing",
+      "data": {
+        "financingOption": "pre-approved"
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Buyer Purchase Controller save Purchase Draft.resources/examples
+order: 2000

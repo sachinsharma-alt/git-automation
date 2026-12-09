@@ -1,0 +1,15 @@
+$kind: http-example
+name: Sends an OTP for a guest enquiry.
+request:
+  url: "{{baseUrl}}/api/v1/enquiries/otp/request"
+  method: POST
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

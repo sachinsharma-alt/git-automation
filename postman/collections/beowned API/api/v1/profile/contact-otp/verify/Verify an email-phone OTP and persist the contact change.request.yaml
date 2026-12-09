@@ -1,0 +1,55 @@
+$kind: http-request
+name: Verify an email/phone OTP and persist the contact change
+description: ""
+url: "{{baseUrl}}/api/v1/profile/contact-otp/verify"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "purpose": "CHANGE_EMAIL",
+      "value": "new-email@example.com",
+      "otp": "123456",
+      "method": "sms"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "CHANGE_EMAIL",
+            "CHANGE_MOBILE"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "example": "sms",
+          "description": "Delivery method for CHANGE_MOBILE OTP. Defaults to SMS."
+        },
+        "value": {
+          "type": "string",
+          "example": "new-email@example.com",
+          "description": "New email for CHANGE_EMAIL or new mobile for CHANGE_MOBILE."
+        },
+        "otp": {
+          "type": "string",
+          "example": "123456"
+        }
+      },
+      "required": [
+        "purpose",
+        "value",
+        "otp"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Verify an email-phone OTP and persist the contact change.resources/examples
+order: 1000

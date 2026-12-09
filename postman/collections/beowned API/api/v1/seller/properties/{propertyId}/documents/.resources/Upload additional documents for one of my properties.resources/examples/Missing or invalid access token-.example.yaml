@@ -1,0 +1,31 @@
+$kind: http-example
+name: Missing or invalid access token.
+request:
+  url: "{{baseUrl}}/api/v1/seller/properties/:propertyId/documents"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: multipart/form-data
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    propertyId: d2ba712f-c875-0127-f105-6b92cbd5d25a
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: documentType
+        value: 35134a7d-ec18-0ee3-42a6-f71a1c434ff1,adce6a66-9693-0c5a-5c30-bf192f48d9f2
+        description: Document type UUIDs, ordered to match documentFile.
+      - type: text
+        key: documentFile
+        value: string,string
+        description: PDF, JPG, JPEG, or PNG files; maximum 5 MB per file.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: text
+    content: ""
+order: 3000

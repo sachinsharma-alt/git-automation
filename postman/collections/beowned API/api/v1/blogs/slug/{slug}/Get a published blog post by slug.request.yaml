@@ -1,0 +1,27 @@
+$kind: http-request
+description: Returns the full content, FAQs, and category metadata for a single published blog article by slug.
+url: "{{baseUrl}}/api/v1/blogs/slug/:slug"
+method: GET
+pathVariables:
+  - key: slug
+    value: string
+    disabled: false
+    description: Blog URL slug
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Get a published blog post by slug.resources/examples
+order: 1000

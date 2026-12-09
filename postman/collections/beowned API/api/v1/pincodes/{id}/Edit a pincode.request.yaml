@@ -1,0 +1,76 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/pincodes/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: Pincode id.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "pincode": "400000",
+      "areaName": "Nashik-City",
+      "state": "Maharashtra",
+      "district": "Nashik"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "pincode": {
+          "type": "string",
+          "pattern": "^[1-9]\\d{5}$",
+          "example": "422001",
+          "description": "6 digits, cannot start with 0. Must not already exist."
+        },
+        "areaName": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 .,()'&/-]*$",
+          "example": "Nashik City",
+          "description": "Letters, numbers, spaces and . , ( ) ' & / - only; must contain at least one letter. Unique across all pincodes, states and districts (case and extra spaces are ignored)."
+        },
+        "state": {
+          "type": "string",
+          "example": "Maharashtra",
+          "description": "A value from GET /pincodes/location-options/states."
+        },
+        "district": {
+          "type": "string",
+          "example": "Nashik",
+          "description": "A value from GET /pincodes/location-options/districts for the selected state."
+        }
+      },
+      "required": [
+        "pincode",
+        "areaName",
+        "state",
+        "district"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Edit a pincode.resources/examples
+order: 2000

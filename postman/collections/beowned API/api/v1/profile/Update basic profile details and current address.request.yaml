@@ -1,0 +1,51 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/profile"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "First Last",
+      "email": "buyer@example.com",
+      "addressLine1": "307, Jai Malhar CHS, Ghansoli",
+      "addressLine2": "string",
+      "pincode": "400701"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "maxLength": 100,
+          "example": "First Last"
+        },
+        "email": {
+          "type": "string",
+          "example": "buyer@example.com"
+        },
+        "addressLine1": {
+          "type": "string",
+          "maxLength": 120,
+          "example": "307, Jai Malhar CHS, Ghansoli"
+        },
+        "addressLine2": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pincode": {
+          "type": "string",
+          "example": "400701"
+        }
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update basic profile details and current address.resources/examples
+order: 2000

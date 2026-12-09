@@ -1,0 +1,32 @@
+$kind: http-request
+description: Soft deletes a news category. If in use by a blog, a conflict error is returned. Requires ADMIN role.
+url: "{{baseUrl}}/api/v1/cms/news-categories/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: Category UUID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Delete a news category.resources/examples
+order: 3000

@@ -1,0 +1,47 @@
+$kind: http-request
+description: JSON requests merge editable seller-flow values. Multipart requests use section=photos, videos, or documents with file_manifest and optional remove operations. It never changes physical verification status.
+url: "{{baseUrl}}/api/v1/admin/properties/:id"
+method: PATCH
+pathVariables:
+  - key: id
+    value: d69d7d0b-2e23-45e7-9346-790832db1cad
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: "{\r
+
+    \  \"details\": {\r
+
+    \    \"property_name\": \"dummy test\",\r
+
+    \    \"unitNumber\": \"102\",\r
+
+    \    \"bhk\": \"1\",\r
+
+    \    \"bathrooms\": \"1\",\r
+
+    \    \"carpetArea\": \"140\"\r
+
+    \  }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update seller-flow draft values or draft media.resources/examples
+order: 2000

@@ -1,0 +1,44 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/profile/communication-preferences"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": true,
+      "sms": true,
+      "whatsapp": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "boolean",
+          "example": true
+        },
+        "sms": {
+          "type": "boolean",
+          "example": true
+        },
+        "whatsapp": {
+          "type": "boolean",
+          "example": true
+        }
+      },
+      "required": [
+        "email",
+        "sms",
+        "whatsapp"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Update communication preferences for the authenticated user.resources/examples
+order: 2000

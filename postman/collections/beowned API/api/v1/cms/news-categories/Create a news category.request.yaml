@@ -1,0 +1,39 @@
+$kind: http-request
+description: Creates a new news category with ACTIVE status by default. Requires ADMIN role.
+url: "{{baseUrl}}/api/v1/cms/news-categories"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Market Updates",
+      "description": "Latest market news and updates"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Market Updates",
+          "description": "Category name"
+        },
+        "description": {
+          "type": "string",
+          "example": "Latest market news and updates",
+          "description": "Category description"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Create a news category.resources/examples
+order: 2000

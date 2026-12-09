@@ -1,0 +1,31 @@
+$kind: http-request
+description: Returns section-grouped published blogs (grouped by Category for NEWS, or by City for MARKET_INTELLIGENCE). Returns at most the 5 most recent sections, ordered by their latest published blog.
+url: "{{baseUrl}}/api/v1/blogs/sections?type=MARKET_INTELLIGENCE"
+method: GET
+queryParams:
+  - key: type
+    value: MARKET_INTELLIGENCE
+    disabled: false
+    description: Listing type
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "NEWS",
+              "MARKET_INTELLIGENCE"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Get grouped blog sections for listing pages.resources/examples
+order: 1000

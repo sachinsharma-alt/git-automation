@@ -1,0 +1,34 @@
+$kind: http-request
+description: Returns the latest saved draft values and, for seller drafts, the exact submission validation errors used by the submit endpoint. Unfinished seller drafts are read from properties.draft_data; submitted drafts are read from their normalized property records. This endpoint is read-only.
+url: "{{baseUrl}}/api/v1/admin/properties/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get one property draft for the internal edit page.resources/examples
+order: 1000

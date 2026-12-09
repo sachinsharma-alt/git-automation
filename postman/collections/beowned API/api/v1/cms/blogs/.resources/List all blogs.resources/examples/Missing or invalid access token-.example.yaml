@@ -1,0 +1,48 @@
+$kind: http-example
+name: Missing or invalid access token.
+request:
+  url: "{{baseUrl}}/api/v1/cms/blogs?limit=20&page=1&search=&city=&categoryId=&status=DRAFT&type=MARKET_INTELLIGENCE"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    - key: limit
+      value: "20"
+      disabled: false
+      description: Items per page (max 100)
+    - key: page
+      value: "1"
+      disabled: false
+      description: Page number
+    - key: search
+      value: ""
+      disabled: false
+      description: Search by title or slug
+    - key: city
+      value: ""
+      disabled: false
+      description: Filter by city (required for MARKET_INTELLIGENCE)
+    - key: categoryId
+      value: ""
+      disabled: false
+      description: Filter by category UUID
+    - key: status
+      value: DRAFT
+      disabled: false
+      description: Status filter
+    - key: type
+      value: MARKET_INTELLIGENCE
+      disabled: false
+      description: Blog type filter
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: text
+    content: ""
+order: 2000

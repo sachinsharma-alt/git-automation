@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/enquiries/otp/request"
+method: POST
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Enquiry Controller request Otp.resources/examples
+order: 1000

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('test', async ({ page }) => {
+test('seller flow', async ({ page }) => {
   await page.goto('https://uat.beowned.com/');
   await page.getByRole('button', { name: 'Sell' }).click();
   await page.getByRole('combobox', { name: 'Property Address' }).click();
@@ -10,9 +10,9 @@ test('test', async ({ page }) => {
   await page.getByRole('button', { name: 'Search' }).click();
   await page.getByText('User LoginHey! Login to your existing account.PasswordOTP LoginEmail Id or').click();
   await page.getByRole('textbox', { name: 'Email Id or mobile number' }).click();
-  await page.getByRole('textbox', { name: 'Email Id or mobile number' }).fill('Sachin.sharma@beowned.com');
+  await page.getByRole('textbox', { name: 'Email Id or mobile number' }).fill(process.env.TEST_EMAIL!);
   await page.getByRole('textbox', { name: 'Password Show password' }).click();
-  await page.getByRole('textbox', { name: 'Password Show password' }).fill('Sachin@2oo4');
+  await page.getByRole('textbox', { name: 'Password Show password' }).fill(process.env.TEST_PASSWORD!);
   await page.getByRole('button', { name: 'Show password' }).click();
   await page.getByText('Login', { exact: true }).click();
   await page.getByRole('button', { name: 'Next' }).click();
@@ -20,7 +20,7 @@ test('test', async ({ page }) => {
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Select Apartment/Flat' }).click();
   await page.getByRole('textbox', { name: 'Property Name' }).click();
-  await page.getByRole('textbox', { name: 'Property Name' }).fill('3rd oct test');
+  await page.getByRole('textbox', { name: 'Property Name' }).fill('13rd nov test');
   await page.getByRole('textbox', { name: 'Unit / Flat Number' }).click();
   await page.getByRole('textbox', { name: 'Unit / Flat Number' }).fill('302');
   // BHK dropdown
@@ -81,7 +81,7 @@ test('test', async ({ page }) => {
   await page.locator('#mui-component-select-builtYear').click();
   await page.getByRole('option').first().click();
 
-
+  
   // 15. Water Supply
   await page.locator('#mui-component-select-waterSupply').click();
   await page.getByRole('option').first().click();
@@ -107,7 +107,7 @@ test('test', async ({ page }) => {
   await page.getByRole('option').first().click();
 
   // 20. Available From
-  await page.locator('input[name="availableFrom"]').fill('24-10-2026');
+  await page.getByRole('textbox', { name: 'Available From Available from' }).fill('2026-11-13');
 
   // 21. Description
   await page.locator('input[name="description"]').fill('Well-maintained property in Ananta Tower.');
@@ -142,11 +142,15 @@ test('test', async ({ page }) => {
     .fill('This is additional information about the property.');
   await page.getByRole('button', { name: 'Next' }).click();
 
-  await page.getByText('Skip For Now').click();
-  await page.getByText('Skip For Now').click();
+  await page.getByRole('button', { name: 'Skip For Now' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Upload the best images of your property' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Next' }).click();
 
-  await page.getByRole('textbox', { name: 'Price' }).click();
-  await page.getByRole('textbox', { name: 'Price' }).fill('₹9,00,0000');
+  const priceInput = page.getByRole('textbox', { name: 'Price' });
+  await expect(priceInput).toBeVisible({ timeout: 30000 });
+  await priceInput.fill('9000000');
   await page.getByRole('checkbox', { name: 'Price negotiable' }).check();
   await page.getByRole('checkbox', { name: 'Including taxes' }).check();
   await page.getByRole('checkbox', { name: 'Excluding taxes' }).check();

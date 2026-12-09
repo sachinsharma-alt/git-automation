@@ -1,0 +1,87 @@
+$kind: http-example
+name: The listing does not exist or is not owned by this seller.
+request:
+  url: "{{baseUrl}}/api/v1/seller/listings/:property_id"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    - key: property_id
+      value: d2ba712f-c875-0127-f105-6b92cbd5d25a
+      disabled: false
+      description: The seller-owned property ID.
+  body:
+    type: json
+    content: |-
+      {
+        "propertyTypeId": "7f0b2cbf-3755-94db-d821-01eef47f3bd7",
+        "name": "Modern 2 BHK Apartment",
+        "description": "string",
+        "price": 12500000,
+        "bookingAmount": 1482.0040427491977,
+        "maintenance": 8117.54490836113,
+        "taxAmount": 869.1603940295345,
+        "registrationCharge": 7229.921160138069,
+        "stampDuty": 8940.552862889976,
+        "platformFee": 1582.6451966568277,
+        "isNegotiable": false,
+        "additionalCharges": false,
+        "unitNo": "string",
+        "carpetArea": 8695.194667030772,
+        "builtupArea": 8553.669427788445,
+        "propertyCondition": "string",
+        "gasPipeline": false,
+        "bedrooms": 2392.458529504704,
+        "bathrooms": 7505.925249078112,
+        "balconies": 3276.2730541257724,
+        "reraId": "P51800012345",
+        "floorNumber": 3204.501655265685,
+        "totalFloors": 7933.722297804611,
+        "elevator": true,
+        "waterSupply": true,
+        "builtYear": "2008-04-07T21:27:51.346Z",
+        "availableFrom": "1961-03-11T10:15:24.313Z",
+        "furnishingType": "string",
+        "facing": "string",
+        "parking": 2396.248166329823,
+        "noOfWorkstation": 2320.155059396853,
+        "powerBackup": true,
+        "parkingType": "Covered",
+        "possessionStatus": "string",
+        "possessionDate": "1955-02-17",
+        "constructionYear": 4633.165389416967,
+        "addressLine1": "string",
+        "addressLine2": "string",
+        "city": "string",
+        "state": "string",
+        "pincode": "string",
+        "latitude": 7759.11747717441,
+        "longitude": 7520.655484605317,
+        "isActive": true,
+        "images": [
+          {
+            "imageUrl": "/uploads/properties/id/cover.png",
+            "imageType": "cover"
+          },
+          {
+            "imageUrl": "/uploads/properties/id/cover.png",
+            "imageType": "cover"
+          }
+        ],
+        "amenityIds": [
+          "387f3ec8-570b-4335-314c-30611e9e3bcb",
+          "3ac1e58b-42c7-13a7-665e-b2635638aa11"
+        ],
+        "propertySubtype": "Villa"
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 4000

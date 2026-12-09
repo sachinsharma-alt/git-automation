@@ -1,0 +1,77 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/pincodes?zone_ids=string&zone_ids=string&district=string&district=string&state=string&state=string&pageSize=10&page=1&search=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: zone_ids
+    value: string
+    disabled: false
+    description: Zone UUIDs. Repeat the param or pass comma-separated values. Max 50 values.
+    $type: array
+  - key: zone_ids
+    value: string
+    disabled: false
+    description: Zone UUIDs. Repeat the param or pass comma-separated values. Max 50 values.
+  - key: district
+    value: string
+    disabled: false
+    description: Repeat the param or pass comma-separated values. Max 50 values, 100 characters each.
+    $type: array
+  - key: district
+    value: string
+    disabled: false
+    description: Repeat the param or pass comma-separated values. Max 50 values, 100 characters each.
+  - key: state
+    value: string
+    disabled: false
+    description: Repeat the param or pass comma-separated values. Max 50 values, 100 characters each.
+    $type: array
+  - key: state
+    value: string
+    disabled: false
+    description: Repeat the param or pass comma-separated values. Max 50 values, 100 characters each.
+  - key: pageSize
+    value: "10"
+    disabled: false
+    description: Maximum 100.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 10
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 1
+          }
+        }
+      }
+  - key: search
+    value: string
+    disabled: false
+    description: Matches pincode, area name, state, district or zone name. Max 100 characters; % and _ are matched literally.
+    $type: string
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Get pincodes for the Pin Code Management table.resources/examples
+order: 1000

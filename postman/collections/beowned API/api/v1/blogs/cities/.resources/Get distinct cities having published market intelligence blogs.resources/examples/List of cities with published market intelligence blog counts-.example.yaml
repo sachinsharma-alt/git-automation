@@ -1,0 +1,15 @@
+$kind: http-example
+name: List of cities with published market intelligence blog counts.
+request:
+  url: "{{baseUrl}}/api/v1/blogs/cities"
+  method: GET
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

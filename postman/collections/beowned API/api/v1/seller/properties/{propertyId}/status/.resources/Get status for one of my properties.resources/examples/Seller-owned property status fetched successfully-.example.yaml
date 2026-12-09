@@ -1,0 +1,48 @@
+$kind: http-example
+name: Seller-owned property status fetched successfully.
+request:
+  url: "{{baseUrl}}/api/v1/seller/properties/:propertyId/status"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    propertyId: d2ba712f-c875-0127-f105-6b92cbd5d25a
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "property": {
+            "property_id": "uuid",
+            "current_status": "UNDER_REVIEW"
+          },
+          "booking": {
+            "listed_price": "18000000",
+            "is_negotiable": true,
+            "sold_price": null
+          },
+          "statistics": {
+            "saved_count": 2
+          },
+          "documents": {
+            "total": 4,
+            "approved": 2,
+            "pending_or_review": 2
+          },
+          "status_history": []
+        }
+      }
+order: 1000

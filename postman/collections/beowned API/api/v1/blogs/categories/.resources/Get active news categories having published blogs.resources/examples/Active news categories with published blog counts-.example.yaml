@@ -1,0 +1,15 @@
+$kind: http-example
+name: Active news categories with published blog counts.
+request:
+  url: "{{baseUrl}}/api/v1/blogs/categories"
+  method: GET
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

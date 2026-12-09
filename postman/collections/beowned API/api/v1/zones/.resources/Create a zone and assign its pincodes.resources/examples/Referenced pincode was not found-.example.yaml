@@ -1,0 +1,28 @@
+$kind: http-example
+name: Referenced pincode was not found.
+request:
+  url: "{{baseUrl}}/api/v1/zones"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "zone_name": "Navi Mumbai Zone",
+        "pincode_ids": [
+          "227e2b26-4d04-de56-97fc-2f3ab4b31cb2"
+        ],
+        "zonal_head_id": "af9e0240-8444-25c3-f4f7-e4eb222f12a7"
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 3000

@@ -1,0 +1,102 @@
+$kind: http-example
+name: Complete property draft data for prefilling the internal edit page.
+request:
+  url: "{{baseUrl}}/api/v1/admin/properties/:id"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: d2ba712f-c875-0127-f105-6b92cbd5d25a
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "propertyId": "4018e2c3-8b9d-4fc5-ab1b-56a36d379b15",
+          "formData": {
+            "property_id": "4018e2c3-8b9d-4fc5-ab1b-56a36d379b15",
+            "propertyType": "residential",
+            "propertySubtype": "apartment-flat",
+            "details": {
+              "property_name": "Sea View Apartment",
+              "bhk": "2",
+              "furnishing": "semi-furnished"
+            },
+            "amenities": {
+              "amenities": [
+                {
+                  "id": "f55e4bda-af3b-4b10-a4d8-9d8ffbce0bd6",
+                  "name": "Gym",
+                  "icon": null
+                }
+              ]
+            },
+            "location": {
+              "city": "Mumbai",
+              "pincode": "400001"
+            },
+            "pricing": {
+              "price": "12500000",
+              "isNegotiable": true
+            }
+          },
+          "title": "Sea View Apartment",
+          "propertyType": "residential",
+          "propertySubtype": "apartment-flat",
+          "owner": {
+            "sellerId": "7fe594e2-6ff6-4c24-bf6d-d31f03573d0d",
+            "name": "Asha Shah",
+            "email": "asha@example.com",
+            "phoneNumber": "+919876543210"
+          },
+          "details": {
+            "bedrooms": 2,
+            "furnishingType": "semi-furnished"
+          },
+          "amenityIds": [
+            "f55e4bda-af3b-4b10-a4d8-9d8ffbce0bd6"
+          ],
+          "amenities": [
+            {
+              "id": "f55e4bda-af3b-4b10-a4d8-9d8ffbce0bd6",
+              "name": "Gym",
+              "icon": null
+            }
+          ],
+          "media": [
+            {
+              "id": "aa925b9d-3434-4152-b4ce-0fd0e07c3d1f",
+              "url": "/uploads/properties/example/hero.webp",
+              "category": "hero",
+              "isVideo": false
+            }
+          ],
+          "location": {
+            "city": "Mumbai",
+            "latitude": 19.076,
+            "longitude": 72.8777
+          },
+          "pricing": {
+            "price": 12500000,
+            "isNegotiable": true
+          },
+          "status": "Under Review",
+          "stage": "submitted_draft",
+          "updatedAt": "2026-11-04T10:00:00.000Z",
+          "draftData": null
+        }
+      }
+order: 1000

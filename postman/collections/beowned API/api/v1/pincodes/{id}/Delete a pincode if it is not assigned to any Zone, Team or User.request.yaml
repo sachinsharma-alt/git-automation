@@ -1,0 +1,31 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/pincodes/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: string
+    disabled: false
+    description: Pincode UUID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+settings: {}
+examples: ./.resources/Delete a pincode if it is not assigned to any Zone, Team or User.resources/examples
+order: 3000

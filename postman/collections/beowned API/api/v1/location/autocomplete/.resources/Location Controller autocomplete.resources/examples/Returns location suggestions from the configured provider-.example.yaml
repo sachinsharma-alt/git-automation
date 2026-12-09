@@ -1,0 +1,17 @@
+$kind: http-example
+name: Returns location suggestions from the configured provider.
+request:
+  url: "{{baseUrl}}/api/v1/location/autocomplete?q=string"
+  method: GET
+  queryParams:
+    q: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,10 @@
+$kind: http-request
+description: Returns a list of active categories that have at least one published blog post associated with them.
+url: "{{baseUrl}}/api/v1/blogs/categories"
+method: GET
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Get active news categories having published blogs.resources/examples
+order: 1000

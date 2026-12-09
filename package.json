@@ -11,6 +11,10 @@
   "devDependencies": {
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.2",
+    "cypress": "^16.2.1",
     "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "cypress": true
   }
 }

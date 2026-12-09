@@ -1,0 +1,252 @@
+$kind: http-example
+name: Get the authenticated admin profile.
+request:
+  url: "{{baseUrl}}/api/v1/admin/auth/me"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "e3598573-a49b-340a-9169-89f073c90b35",
+        "adminId": "9d99739f-1886-f212-8c8e-76f99936a864",
+        "firstName": "string",
+        "lastName": "string",
+        "email": "string",
+        "mobile": "string",
+        "imgPath": "string",
+        "status": "string",
+        "role": {
+          "id": "317d0352-9c66-f7cd-f96d-fc41c755921c",
+          "name": "string"
+        },
+        "permissions": [
+          {
+            "id": "a7f4abe3-0479-923a-ae86-55dd4cdddf60",
+            "key": "string",
+            "create": false,
+            "read": true,
+            "update": true,
+            "delete": false
+          },
+          {
+            "id": "3feef5b8-896a-cf98-dc88-a0fb36eb4a43",
+            "key": "string",
+            "create": true,
+            "read": true,
+            "update": false,
+            "delete": true
+          }
+        ],
+        "zones": [
+          {
+            "id": "f7649f2f-f9b9-34a9-09cd-d8d53596132b",
+            "name": "string"
+          },
+          {
+            "id": "9e182ebb-a448-8011-0a44-e5a15f4a4f13",
+            "name": "string"
+          }
+        ],
+        "teams": [
+          {
+            "id": "f6181ef9-3071-bb80-c1f7-a93490a898c3",
+            "name": "string"
+          },
+          {
+            "id": "bf29ea0e-f3c6-d0e0-aa89-5eaa09ea1106",
+            "name": "string"
+          }
+        ],
+        "pincodes": [
+          {
+            "id": "be94765a-b0d9-b2be-8587-6da41d448243",
+            "pincode": "string",
+            "areaName": "string"
+          },
+          {
+            "id": "ce002e3f-5860-21d7-95d3-68affdcb8baf",
+            "pincode": "string",
+            "areaName": "string"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "User ID.",
+            "format": "uuid"
+          },
+          "adminId": {
+            "type": "string",
+            "description": "Admin record ID.",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "mobile": {
+            "type": "string"
+          },
+          "imgPath": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "role": {
+            "allOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              }
+            ]
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "create": {
+                  "type": "boolean"
+                },
+                "read": {
+                  "type": "boolean"
+                },
+                "update": {
+                  "type": "boolean"
+                },
+                "delete": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "create",
+                "read",
+                "update",
+                "delete"
+              ]
+            }
+          },
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "pincodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "pincode": {
+                  "type": "string"
+                },
+                "areaName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "pincode",
+                "areaName"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "adminId",
+          "firstName",
+          "lastName",
+          "email",
+          "mobile",
+          "imgPath",
+          "status",
+          "role",
+          "permissions",
+          "zones",
+          "teams",
+          "pincodes"
+        ]
+      }
+order: 1000

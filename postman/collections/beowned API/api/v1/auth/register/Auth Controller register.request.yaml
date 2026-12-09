@@ -1,0 +1,78 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/v1/auth/register"
+method: POST
+headers:
+  - key: user-agent
+    value: string
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "mobile": "+919876543210",
+      "email": "buyer@example.com",
+      "password": "StrongPass1!",
+      "firstName": "Buyer",
+      "lastName": "User",
+      "roleName": "BUYER"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "example": "buyer@example.com",
+          "description": "Optional email address associated with the user."
+        },
+        "mobile": {
+          "type": "string",
+          "example": "+919876543210",
+          "description": "Mobile number for registration. Use country code when applicable."
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "example": "StrongPass1!"
+        },
+        "firstName": {
+          "type": "string",
+          "example": "Buyer"
+        },
+        "lastName": {
+          "type": "string",
+          "example": "User"
+        },
+        "roleName": {
+          "type": "string",
+          "enum": [
+            "BUYER",
+            "SELLER"
+          ],
+          "example": "BUYER",
+          "description": "Marketplace role for the new account. ADMIN cannot be created through this endpoint."
+        }
+      },
+      "required": [
+        "mobile"
+      ]
+    }
+settings: {}
+examples: ./.resources/Auth Controller register.resources/examples
+order: 1000
