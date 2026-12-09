@@ -1,0 +1,56 @@
+$kind: http-request
+url: https://sheets.googleapis.com/v4/spreadsheets/1kahVI7T1UxuLy4Yhfdx-FCdUGppR2BAA8VZ_xAS1QRo/values/OTP!A:C
+method: GET
+body:
+  type: json
+  content: "1"
+auth:
+  type: bearer
+  credentials:
+    token: "{{googleAccessToken}}"
+scripts:
+  - type: beforeRequest
+    code: ""
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      
+      const response = pm.response.json();
+
+      const testMobile = pm.collectionVariables
+          .get("testMobile")
+          .replace(/\D/g, "");
+
+      const rows = response.values;
+
+      // Validate response
+      pm.test("OTP sheet response is successful", function () {
+          pm.response.to.have.status(200);
+          pm.expect(rows).to.be.an("array");
+      });
+
+      // Find OTP matching the generated mobile number
+      const matchingRows = rows
+          .slice(1)
+          .filter(row => row[0].replace(/\D/g, "") === testMobile);
+
+      pm.test("OTP exists for generated mobile number", function () {
+          pm.expect(matchingRows.length).to.be.greaterThan(0);
+      });
+
+      if (matchingRows.length > 0) {
+
+          // Select the latest matching entry
+          const latestRow = matchingRows[matchingRows.length - 1];
+
+          const otp = latestRow[1];
+
+          pm.collectionVariables.set("otp", otp);
+
+          console.log("Matched Mobile:", testMobile);
+          console.log("Extracted OTP:", otp);
+          console.log("OTP Timestamp:", latestRow[2]);
+
+      }
+    language: text/javascript
+order: 2000

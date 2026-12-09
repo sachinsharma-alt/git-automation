@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/auth/register/otp/verify"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"mobile\": \"{{testMobile}}\",\r
+
+    \  \"otp\": \"{{otp}}\",\r
+
+    \  \"roleName\": \"BUYER\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{googleAccessToken}}"
+scripts:
+  - type: beforeRequest
+    code: ""
+    language: text/javascript
+  - type: afterResponse
+    code: "pm.test(\"OTP verified successfully\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      pm.test(\"Auth token received\", function () {\r
+
+      \    const res = pm.response.json();\r
+
+      \    pm.collectionVariables.set(\"authToken\", res.token);\r
+
+      \    pm.expect(res.token).to.exist;\r
+
+      });"
+    language: text/javascript
+order: 3000

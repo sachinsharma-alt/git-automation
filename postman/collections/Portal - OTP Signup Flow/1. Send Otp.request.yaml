@@ -1,0 +1,42 @@
+$kind: http-request
+url: "{{baseurl}}/api/v1/auth/register/otp/request"
+method: POST
+body:
+  type: json
+  content: "{ \"mobile\": \"{{testMobile}}\",\r
+
+    \"roleName\": \"BUYER\" }"
+scripts:
+  - type: beforeRequest
+    code: "const unique = Date.now().toString().slice(-5);\r
+
+      \r
+
+      const mobile = `+9100000${unique}`;\r
+
+      \r
+
+      pm.collectionVariables.set(\"testMobile\", mobile);\r
+
+      \r
+
+      console.log(\"Generated Mobile Number:\", mobile);"
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("OTP request successful", function () {
+          pm.response.to.have.status(200);
+      });
+
+      console.log(
+          "Mobile used for OTP:",
+          pm.collectionVariables.get("testMobile")
+      );
+
+      pm.test("Mobile number is generated", function () {
+          pm.expect(
+              pm.collectionVariables.get("testMobile")
+          ).to.exist;
+      });
+    language: text/javascript
+order: 1000

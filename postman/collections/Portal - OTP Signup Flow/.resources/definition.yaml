@@ -1,0 +1,26 @@
+$kind: collection
+description: |-
+  To run this automation you will required google auth 2.0 access token  
+  Select google sheet API- [https://developers.google.com/oauthplayground](https://developers.google.com/oauthplayground/?iss=https://accounts.google.com&code=4/0AUn6Hd9DTBi313HGBO2XdJ1achO8okPlp1j2pV5Rbl03ZjD0PQ8FxNabZm90wTD5hlzNxw&scope=https://www.googleapis.com/auth/spreadsheets.readonly)
+variables:
+  baseUrl: ""
+  testMobile: ""
+  testEmail: ""
+  otp: ""
+  authToken: ""
+  googleAccessToken: ""
+auth:
+  - id: b65c9cf0-7943-4696-83ec-c2bb4c673abb
+    type: oauth2
+    name: OAuth 2.0
+    description: Google sheet
+    credentials:
+      addTokenTo: header
+      authUrl: https://accounts.google.com/o/oauth2/auth
+      accessTokenUrl: https://oauth2.googleapis.com/token
+  - id: 75ac9878-749b-41c7-ab07-1ceef416a029
+    type: basic
+    name: Basic Auth
+    credentials:
+      username: Sachiun.sharma@beowned.com
+      password: Sachin@2oo4
